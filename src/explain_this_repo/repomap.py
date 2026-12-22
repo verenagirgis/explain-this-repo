@@ -15,7 +15,7 @@ from .graph import is_dependency
 from .llm import LLMError, call, cost_of, text_of
 from .store import Store
 
-MAX_EDGES = 24
+ARROWS_PER_COMPONENT = 1.5  # beyond this the diagram is a tangle
 MAX_COMPONENTS = 12
 MAP_TIMEOUT_S = 180
 MANIFESTS = {
@@ -44,6 +44,7 @@ class RepoMap:
     dependencies: list[dict]
     diagram: str = ""
     edges: list[dict] = field(default_factory=list)
+    hidden_edges: int = 0
     dropped: list[str] = field(default_factory=list)  # claims that failed a check
     note: str = ""
     model: str = ""
@@ -221,8 +222,11 @@ def _label(text: str) -> str:
     return re.sub(r"\s+", " ", clean).strip()[:60] or "unnamed"
 
 
-def draw(store: Store, components: list[Component]) -> tuple[str, list[dict]]:
-    """Mermaid text plus the edges behind it. Edges come from the import and reference graph only."""
+def draw(store: Store, components: list[Component]) -> tuple[str, list[dict], int]:
+    """Mermaid text, the edges behind it, and how many weaker ones were left out.
+
+    Edges come from the import and reference graph only.
+    """
     owner = assign(_source_files(store), components)
     for i, c in enumerate(components):
         c.files = sum(1 for o in owner.values() if o == i)
@@ -233,17 +237,16 @@ def draw(store: Store, components: list[Component]) -> tuple[str, list[dict]]:
         if a is not None and b is not None and a != b:
             totals[a, b] += n
             examples[a, b][src, dst] += n
+    strong = [(pair, n) for pair, n in totals.most_common() if n >= 2]  # one shared name is too weak to draw
     edges = []
-    for (a, b), n in totals.most_common():
-        if n < 2 or len(edges) == MAX_EDGES:  # a single shared name is too weak to draw
-            continue
+    for (a, b), n in strong[: max(6, round(ARROWS_PER_COMPONENT * len(components)))]:
         src, dst = examples[a, b].most_common(1)[0][0]
         edges.append({"from": components[a].name, "to": components[b].name, "weight": n, "example": f"{src} -> {dst}"})
     index = {c.name: i for i, c in enumerate(components)}
     lines = ["flowchart TD"]
     lines += [f'  c{i}["{_label(c.name)}"]' for i, c in enumerate(components)]
     lines += [f"  c{index[e['from']]} --> c{index[e['to']]}" for e in edges]
-    return "\n".join(lines), edges
+    return "\n".join(lines), edges, len(strong) - len(edges)
 
 
 def _located(store: Store, items: list[dict], dropped: list[str], what: str) -> list[dict]:
@@ -359,7 +362,7 @@ def build_map(store: Store, client: Any | None, *, model: str | None = None) -> 
         result = structural(store)
         if failure:
             result.note = f"{failure} {result.note}"
-    result.diagram, result.edges = draw(store, result.components)
+    result.diagram, result.edges, result.hidden_edges = draw(store, result.components)
     result.seconds = round(time.monotonic() - started, 1)
     result.cost_usd = round(cost, 4)
     return result

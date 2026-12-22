@@ -20,7 +20,7 @@ One entry per significant decision: context, options, choice, why, tradeoffs, an
 - **Choice.** Opus 5.6 at `medium` effort for answers and maps; Sonnet 5.6 as the eval judge. `EXPLAIN_MODEL` overrides it.
 - **Why.** Wrong answers are the expensive failure. Prompt caching ($0.20 per million cached tokens) removes most of the input cost of an agent loop. The judge is a different model from the one being graded.
 - **Tradeoffs.** Roughly twice the token price of Sonnet. Judge and answerer are from one vendor, so they can share blind spots.
-- **Status.** The answer eval has not been run yet (it needs a key), so this choice rests on price and reasoning, not on measurements of ours.
+- **Result.** 92% of cited claims fully supported, a median of 10 s and $0.108 per question, in 3 turns. No cheaper model has been measured, so I can't say how much of that quality depends on Opus.
 - **What would change it.** The answer eval showing that Sonnet 5.6 or Haiku 5.5 holds citation accuracy. `EXPLAIN_MODEL=claude-sonnet-5-6 python evals/answer_eval.py` tests it.
 
 ## D3. Code-aware chunks from tree-sitter
@@ -141,6 +141,7 @@ One entry per significant decision: context, options, choice, why, tradeoffs, an
 - **Choice.** (c). For Python, JavaScript, TypeScript, Go, Java and Rust, an arrow needs a resolved import. Shared names count only between files of one Go or Java package, and for languages whose imports aren't resolved (C, C++, C#, PHP, Ruby).
 - **Why.** A missing arrow is a gap. A wrong arrow is misinformation, in the part of the product that looks most authoritative. The UI also lists an example file pair for each arrow.
 - **Tradeoffs.** Go imports name a package, not a file, so an import links to every file in that package.
+- **Two later fixes.** Live maps of hono showed no arrow from its adapters to its core, because they import it by package name (`from 'hono'`). Package names are now resolved inside monorepos. And 24 arrows between 8 boxes was unreadable, so only the strongest are drawn (about 1.5 per component) and the page says how many were left out.
 - **What would change it.** Type-aware analysis (SCIP or LSP indexes).
 
 ## D13. How answers are evaluated
@@ -148,5 +149,8 @@ One entry per significant decision: context, options, choice, why, tradeoffs, an
 - **Context.** "Did it answer well?" mixes several questions that fail for different reasons.
 - **Choice.** Four separate measures. (1) Validity: does the citation exist, and was it read? Checked by code. (2) Support: do the cited lines prove the claim? Judged by Sonnet 5.6, which sees only the claim and those lines, not the question or the rest of the answer. (3) Agreement with hand-labeled locations. (4) Behavior on 12 questions the repo cannot answer, together with wrongful "couldn't find" on the other 54, because either number alone is easy to game.
 - **Why a judge.** Support needs reading. Hiding everything but the evidence stops the judge from using what it knows about these famous repos.
+- **Results.** Of 575 cited claims, 92% are fully supported, 8% partly and none unsupported. 53 of 54 answers cite a labeled location. All 12 unanswerable questions got "I couldn't find that", and no answerable one did. In 4 of 66 answers the validator sent a citation back, and the model fixed all of them.
+- **Checking the judge.** Zero "unsupported" made me suspicious, so `judge_check.py` gives claims the wrong citation from the same answer. The judge rejected 151 of 161, called 9 partial and accepted 1. It does say no.
+- **What the 8% looks like.** In the ones I read, the claim was reasonable but the citation was too narrow: the proof was a line or two outside it, or in a function it calls.
 - **Tradeoffs.** The judge can be wrong, and it is from the same vendor as the answerer. Labels were drafted by Claude from reading the source at the pinned commits, and nobody else has reviewed them yet. Labels name one good location; another can be equally right, so (3) understates quality.
 - **What would change it.** A human-graded sample, to measure how often the judge agrees with a person. That is the first thing to add.

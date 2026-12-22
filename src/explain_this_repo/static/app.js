@@ -169,7 +169,8 @@ async function renderMap(map) {
   if (map.note) parts.push(el("p", { className: "note", textContent: map.note }));
   parts.push(...section("Architecture", await drawDiagram(map.diagram)));
   if (map.edges.length) {
-    parts.push(el("details", {}, el("summary", { textContent: `What the ${map.edges.length} arrows are based on` }),
+    parts.push(el("details", {}, el("summary", { textContent:
+      `What the ${map.edges.length} arrows are based on${map.hidden_edges ? ` (${map.hidden_edges} weaker links not drawn)` : ""}` }),
       el("ul", {}, ...map.edges.map((e) => el("li", {}, `${e.from} uses ${e.to}, for example `, el("code", { textContent: e.example }))))));
   }
   parts.push(el("details", {}, el("summary", { textContent: "Mermaid source" }), el("pre", { textContent: map.diagram })));

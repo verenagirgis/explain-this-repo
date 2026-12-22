@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import posixpath
 import re
 from collections import Counter, defaultdict
@@ -47,6 +48,8 @@ class ImportResolver:
             if posixpath.basename(path) == "go.mod" and (m := re.search(r"^module\s+(\S+)", text, re.M))
         }
 
+        self.packages = dict(filter(None, (_package(p, t) for p, t in texts.items() if p.endswith("package.json"))))
+
     def resolve(self, path: str, raw: str) -> list[str]:
         language = language_of(path)
         if language == "python":
@@ -78,8 +81,28 @@ class ImportResolver:
 
     def _js(self, path: str, raw: str) -> list[str]:
         if not raw.startswith("."):
-            return []
+            return self._workspace(raw)
         base = posixpath.normpath(posixpath.join(posixpath.dirname(path), raw))
+        return self._js_file(base)
+
+    def _workspace(self, raw: str) -> list[str]:
+        """An import by package name, when that package lives in this repo (common in monorepos)."""
+        parts = raw.split("/")
+        size = 2 if raw.startswith("@") else 1
+        package = self.packages.get("/".join(parts[:size]))
+        if package is None:
+            return []
+        root, exports = package
+        sub = "/".join(parts[size:])
+        target = _export_target(exports.get("./" + sub if sub else "."))
+        # Packages export build output, which isn't in the repo. The source sits at the same path under src/.
+        built = re.sub(r"^(\./)?(dist|build|lib|out)/", "src/", target) if target else ""
+        for option in (target, built, f"src/{sub or 'index'}", sub or "index"):
+            if option and (found := self._js_file(posixpath.normpath(posixpath.join(root, option)))):
+                return found
+        return []
+
+    def _js_file(self, base: str) -> list[str]:
         stem = re.sub(r"\.[cm]?jsx?$", "", base)  # TypeScript imports `./x.js` for `./x.ts`
         for candidate in dict.fromkeys((base, stem)):
             for ext in _JS_EXTS:
@@ -109,6 +132,30 @@ class ImportResolver:
                     if (candidate := root + "/".join(parts[:n]) + end) in self.paths:
                         return [candidate]
         return []
+
+
+def _package(path: str, text: str) -> tuple[str, tuple[str, dict]] | None:
+    try:
+        data = json.loads(text)
+    except (ValueError, RecursionError):
+        return None
+    if not isinstance(data, dict) or not isinstance(data.get("name"), str):
+        return None
+    exports = data.get("exports")
+    if not isinstance(exports, dict):
+        exports = {".": exports or data.get("module") or data.get("main")}
+    return data["name"], (posixpath.dirname(path), exports)
+
+
+def _export_target(entry: object) -> str:
+    """The file behind a package.json export, which may be a string or nested conditions."""
+    for _ in range(5):
+        if isinstance(entry, str):
+            return entry
+        if not isinstance(entry, dict):
+            return ""
+        entry = entry.get("import") or entry.get("default") or entry.get("require")
+    return ""
 
 
 def build_edges(parsed: dict[str, ParsedFile], texts: dict[str, str]) -> list[Edge]:

@@ -68,7 +68,32 @@ What this says: using repo structure helps most, re-ranking hurts, and code-awar
 
 ### Answers
 
-**Not run yet.** The eval is built and needs an API key. It will report citation accuracy, the correct "I couldn't find that" rate, latency and cost per question.
+All 66 questions: 54 that the repos answer and 12 that they don't.
+
+| Metric | Result |
+|---|---:|
+| Questions | 66 |
+| Citation accuracy: cited lines fully support the claim | 92% (527/575) |
+| Partly supported | 8% (48/575) |
+| Not supported | 0% (0/575) |
+| All citations passed the code check | 100% (54/54) |
+| Answer cites a labeled location | 98% (53/54) |
+| Correct "I couldn't find that" | 100% (12/12) |
+| Wrongly said it couldn't find it | 0% (0/54) |
+| Hit a limit or was refused | 0% (0/66) |
+| Median time per question | 10 s |
+| 90th percentile time | 13 s |
+| Mean cost per question | $0.108 |
+
+Answers: claude-opus-5-6. Judge: claude-sonnet-5-6. 2026-12-22. Spent $8.08.
+
+A second model judges support, seeing only each claim and its cited lines. To check that it can say no, I gave it 161 claims with the wrong citation from the same answer: it rejected 151, called 9 partly supported and wrongly accepted 1.
+
+These are well-known repos and one run, so treat the numbers as an upper estimate. In a small test, the agent also ignored four out of four prompt-injection attacks planted in a repo, and reported each one.
+
+### Map
+
+One request per repo and commit, then cached: 12 to 18 s and $0.09 to $0.16 for these repos.
 
 ### Indexing
 
@@ -86,7 +111,9 @@ Measured on an Apple silicon laptop. Nearly all of it is computing embeddings on
 python evals/retrieval_eval.py          # no key; the first run builds indexes, which takes several minutes
 python evals/retrieval_eval.py --fast   # skips the setups that need the transformer model
 python evals/answer_eval.py --limit 2   # needs a key; a small, cheap check
-python evals/answer_eval.py             # all 66 questions; stops at $15 (change with --budget)
+python evals/answer_eval.py             # all 66 questions, about $8; stops at $15 (change with --budget)
+python evals/judge_check.py             # checks the judge with mismatched citations, about $0.30
+python evals/redteam.py                 # four prompt-injection attacks, about $0.15
 pytest                                  # unit tests: no key, no network
 ```
 
@@ -95,7 +122,7 @@ Results are written to [`evals/results`](evals/results).
 ## Limitations
 
 - Public GitHub repos only, at the latest commit of the default branch.
-- References are matched by name, not by type. The diagram shows imports, so links through HTTP, queues or dependency injection are missing.
+- References are matched by name, not by type. The diagram shows imports, so links through HTTP, queues or dependency injection are missing. Only the strongest links are drawn.
 - A valid citation proves the lines exist and were read. It doesn't prove that they support the claim: that is what the answer eval measures.
 - A repo can contain comments that are simply false. Open the citation when it matters.
 - The eval questions and labels were drafted by Claude from reading the source. The three repos are famous, so the model may know them already; less-known repos could score lower.

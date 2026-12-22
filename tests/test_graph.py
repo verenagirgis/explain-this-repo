@@ -1,7 +1,11 @@
+from __future__ import annotations
+
+import json
+
 import pytest
 
 from explain_this_repo.chunker import chunk_file
-from explain_this_repo.graph import Edge, build_edges, is_dependency
+from explain_this_repo.graph import Edge, ImportResolver, build_edges, is_dependency
 
 
 def edges(files):
@@ -68,3 +72,18 @@ def test_a_shared_name_is_not_a_dependency_when_imports_are_known():
     assert is_dependency(Edge("gin.go", "context.go", "reference", 1))  # same Go package
     assert not is_dependency(Edge("render/json.go", "context.go", "reference", 9))
     assert is_dependency(Edge("a.rb", "b.rb", "reference", 1))  # Ruby imports are not resolved
+
+
+def test_monorepo_packages_are_resolved_by_name():
+    root = {"name": "hono", "exports": {".": {"default": "./dist/index.js"}, "./ws": {"import": "./dist/ws/index.js"}}}
+    texts = {
+        "package.json": json.dumps(root),
+        "adapters/bun/package.json": json.dumps({"name": "@hono/bun", "main": "./dist/index.js"}),
+        "broken/package.json": "[" * 5000,
+        "src/index.ts": "", "src/ws/index.ts": "", "adapters/bun/src/index.ts": "",
+    }  # fmt: skip
+    resolver = ImportResolver(texts)
+    assert resolver.resolve("adapters/bun/src/index.ts", "hono") == ["src/index.ts"]
+    assert resolver.resolve("adapters/bun/src/index.ts", "hono/ws") == ["src/ws/index.ts"]
+    assert resolver.resolve("src/index.ts", "@hono/bun") == ["adapters/bun/src/index.ts"]
+    assert resolver.resolve("src/index.ts", "react") == []

@@ -79,5 +79,5 @@ def test_evidence_is_bounded_and_sent_as_a_tool_result(tmp_path):
 
 
 def test_draw_with_no_links(store):
-    diagram, edges = draw(store, [Component("only", "", ["shop/"])])
-    assert edges == [] and diagram.count("\n") == 1
+    diagram, edges, hidden = draw(store, [Component("only", "", ["shop/"])])
+    assert edges == [] and hidden == 0 and diagram.count("\n") == 1
