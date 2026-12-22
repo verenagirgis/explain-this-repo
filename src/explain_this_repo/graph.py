@@ -138,6 +138,20 @@ def build_edges(parsed: dict[str, ParsedFile], texts: dict[str, str]) -> list[Ed
     return [Edge(s, d, k, w) for (s, d, k), w in sorted(edges.items())]
 
 
+# Imports of these languages are resolved to files, so a shared name without an import proves nothing...
+_IMPORTS_RESOLVED = {"python", "javascript", "typescript", "tsx", "go", "java", "rust"}
+# ...except inside one Go or Java package, where files use each other without importing.
+_PACKAGE_SCOPED = {"go", "java"}
+
+
+def is_dependency(edge: Edge) -> bool:
+    """Whether an edge is strong enough to be drawn as an arrow."""
+    language = language_of(edge.src)
+    if edge.kind == "import" or language not in _IMPORTS_RESOLVED:
+        return True
+    return language in _PACKAGE_SCOPED and posixpath.dirname(edge.src) == posixpath.dirname(edge.dst)
+
+
 def _family(path: str) -> str:
     language = language_of(path)
     if language in {"javascript", "typescript", "tsx"}:

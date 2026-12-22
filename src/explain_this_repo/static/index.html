@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Explain This Repo</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>Explain This Repo</h1>
+    <form id="repo-form">
+      <label class="sr" for="url">GitHub repo URL</label>
+      <input id="url" name="url" required maxlength="300" autocomplete="off" spellcheck="false"
+        placeholder="https://github.com/pallets/flask">
+      <button type="submit" id="load">Load repo</button>
+    </form>
+  </header>
+  <p id="status" role="status" aria-live="polite"></p>
+
+  <section id="welcome">
+    <h2>Paste a public GitHub repo to get a map and ask questions</h2>
+    <p>Every answer links to the lines it came from. The repo is read, never run.</p>
+    <ul id="examples"></ul>
+  </section>
+
+  <main id="workspace" hidden>
+    <section id="map" aria-labelledby="map-title">
+      <h2 id="map-title"></h2>
+      <p id="facts"></p>
+      <div id="map-body"></div>
+    </section>
+    <section id="chat" aria-labelledby="chat-title">
+      <h2 id="chat-title">Ask about this repo</h2>
+      <div id="messages" aria-live="polite"></div>
+      <form id="ask-form">
+        <label class="sr" for="question">Question</label>
+        <textarea id="question" rows="2" required maxlength="2000" placeholder="Where is auth handled?"></textarea>
+        <button type="submit" id="ask">Ask</button>
+      </form>
+    </section>
+  </main>
+
+  <dialog id="source" aria-labelledby="source-title">
+    <div class="source-head">
+      <h2 id="source-title"></h2>
+      <a id="source-link" target="_blank" rel="noopener noreferrer">Open on GitHub</a>
+      <button type="button" id="source-close">Close</button>
+    </div>
+    <pre id="source-code" tabindex="0"></pre>
+  </dialog>
+
+  <script src="/static/vendor/mermaid.min.js" defer></script>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

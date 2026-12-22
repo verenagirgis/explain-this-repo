@@ -1,7 +1,7 @@
 import pytest
 
 from explain_this_repo.chunker import chunk_file
-from explain_this_repo.graph import build_edges
+from explain_this_repo.graph import Edge, build_edges, is_dependency
 
 
 def edges(files):
@@ -60,3 +60,11 @@ def test_reference_edges_need_an_unambiguous_name():
     found = edges(files)
     assert ("a.go", "b.go", "reference") in found  # newTree is only in b.go
     assert ("a.go", "c.go", "reference") not in found  # handle is in two files
+
+
+def test_a_shared_name_is_not_a_dependency_when_imports_are_known():
+    assert is_dependency(Edge("a/x.py", "b/y.py", "import", 1))
+    assert not is_dependency(Edge("a/x.py", "b/y.py", "reference", 9))
+    assert is_dependency(Edge("gin.go", "context.go", "reference", 1))  # same Go package
+    assert not is_dependency(Edge("render/json.go", "context.go", "reference", 9))
+    assert is_dependency(Edge("a.rb", "b.rb", "reference", 1))  # Ruby imports are not resolved
