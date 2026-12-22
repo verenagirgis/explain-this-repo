@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "explain-this-repo"
+version = "0.1.0"
+description = "Map a public GitHub repo and answer questions about it with verified file and line citations."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = [
+  "anthropic>=2.25,<3",
+  "fastapi>=0.168,<1",
+  "fastembed>=0.10,<0.11",
+  "numpy>=2.3",
+  "python-dotenv>=1.2",
+  "tree-sitter>=0.25,<0.28",
+  "tree-sitter-c>=0.24,<0.25",
+  "tree-sitter-c-sharp>=0.23,<0.26",
+  "tree-sitter-cpp>=0.23,<0.24",
+  "tree-sitter-go>=0.25,<0.26",
+  "tree-sitter-java>=0.23,<0.24",
+  "tree-sitter-javascript>=0.25,<0.26",
+  "tree-sitter-php>=0.24,<0.26",
+  "tree-sitter-python>=0.25,<0.26",
+  "tree-sitter-ruby>=0.23,<0.24",
+  "tree-sitter-rust>=0.24,<0.25",
+  "tree-sitter-typescript>=0.23,<0.24",
+  "uvicorn>=0.58,<1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=9", "ruff>=0.17", "httpx>=0.28"]
+
+[project.scripts]
+explain-repo = "explain_this_repo.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+explain_this_repo = ["static/**/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+extend-exclude = ["src/explain_this_repo/static"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S"]
+ignore = ["S101", "S603", "S607"]  # asserts in tests; git is invoked with argument lists, never a shell
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S"]

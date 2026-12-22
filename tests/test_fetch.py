@@ -1,0 +1,167 @@
+import os
+import subprocess
+import time
+from pathlib import Path
+
+import pytest
+
+from explain_this_repo.config import FetchLimits
+from explain_this_repo.fetch import (
+    FetchError,
+    RepoRef,
+    _git_env,
+    _run_git,
+    checkout,
+    fetch,
+    parse_repo_url,
+    resolve_commit,
+    split_lines,
+)
+
+REF = RepoRef("acme", "shop")
+
+
+@pytest.mark.parametrize(
+    "url",
+    [
+        "https://github.com/pallets/flask",
+        "https://github.com/pallets/flask/",
+        "https://github.com/pallets/flask.git",
+        "https://www.github.com/pallets/flask",
+        "github.com/pallets/flask",
+        "  https://github.com/pallets/flask  ",
+    ],
+)
+def test_accepts_repo_urls(url):
+    assert parse_repo_url(url) == RepoRef("pallets", "flask")
+
+
+@pytest.mark.parametrize(
+    "url",
+    [
+        "",
+        "flask",
+        "http://github.com/a/b",
+        "https://gitlab.com/a/b",
+        "https://github.com.evil.com/a/b",
+        "https://github.com@evil.com/a/b",
+        "https://user:pass@github.com/a/b",
+        "https://github.com:8443/a/b",
+        "https://github.com/a",
+        "https://github.com/a/b/tree/main",
+        "https://github.com/a/b?x=1",
+        "https://github.com/a/..",
+        "https://github.com/--upload-pack=x/b",
+        "https://github.com/a/b;rm -rf",
+        "file:///etc/passwd",
+        "ext::sh -c touch% /tmp/pwned",
+        "git@github.com:a/b.git",
+        "https://[::1/a/b",
+    ],
+)
+def test_rejects_everything_else(url):
+    with pytest.raises(FetchError):
+        parse_repo_url(url)
+
+
+def test_fetches_one_commit_and_deletes_the_clone(git_repo):
+    remote, commit = git_repo({"a.py": "x = 1\n", "b/c.py": "y = 2\n"})
+    assert resolve_commit(REF, FetchLimits(), remote=remote) == commit
+    with checkout(REF, commit, FetchLimits(), remote=remote) as tree:
+        kept = tree
+        assert (tree / "a.py").exists()
+    assert not kept.exists()
+    snapshot = fetch(REF, commit, FetchLimits(), remote=remote)
+    assert [f.path for f in snapshot.files] == ["a.py", "b/c.py"]
+
+
+def test_symlink_to_a_secret_is_never_followed(git_repo, tmp_path):
+    secret = tmp_path / "secret.txt"
+    secret.write_text("TOP SECRET")
+    remote, commit = git_repo({"a.py": "x = 1\n"}, links={"leak.py": str(secret), "up": "../../.."})
+    snapshot = fetch(REF, commit, FetchLimits(), remote=remote)
+    assert all("TOP SECRET" not in f.text for f in snapshot.files)
+
+
+def test_repo_hooks_and_filters_do_not_run(git_repo, tmp_path):
+    marker = tmp_path / "pwned"
+    remote, commit = git_repo(
+        {
+            ".gitattributes": "*.py filter=evil\n",
+            ".gitconfig": f'[filter "evil"]\n  smudge = touch {marker}\n',
+            ".git-hooks/post-checkout": f"#!/bin/sh\ntouch {marker}\n",
+            "a.py": "x = 1\n",
+        }
+    )
+    fetch(REF, commit, FetchLimits(), remote=remote)
+    assert not marker.exists()
+
+
+def test_git_does_not_inherit_secrets(monkeypatch):
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "placeholder")
+    monkeypatch.setenv("GIT_SSH_COMMAND", "evil")
+    env = _git_env("/nowhere")
+    assert "ANTHROPIC_API_KEY" not in env and "GIT_SSH_COMMAND" not in env
+    assert env["GIT_CONFIG_GLOBAL"] == os.devnull
+
+
+def test_non_https_protocols_are_blocked_in_git_itself(git_repo, tmp_path):
+    """Defense in depth: even if URL validation failed, Git would refuse the protocol."""
+    from explain_this_repo.fetch import _git_args
+
+    remote, _ = git_repo({"a.py": "x = 1\n"})
+    result = subprocess.run(
+        [*_git_args("https"), "ls-remote", "--", remote], cwd=tmp_path, env=_git_env(str(tmp_path)),
+        capture_output=True, text=True,
+    )  # fmt: skip
+    assert result.returncode != 0 and "not allowed" in result.stderr
+
+
+def test_timeout_kills_the_whole_process_group(tmp_path):
+    started = time.monotonic()
+    with pytest.raises(FetchError, match="longer than"):
+        _run_git(["sh", "-c", "sleep 30 & sleep 30"], cwd=tmp_path, timeout=0.3)
+    assert time.monotonic() - started < 5
+
+
+def test_size_watchdog_stops_a_growing_download(tmp_path):
+    script = "while true; do head -c 200000 /dev/zero >> big; sleep 0.01; done"
+    with pytest.raises(FetchError, match="download limit"):
+        _run_git(["sh", "-c", script], cwd=tmp_path, timeout=20, watch=tmp_path, max_bytes=1_000_000)
+
+
+def test_file_limits_name_the_limit(git_repo):
+    remote, commit = git_repo({f"f{i}.py": "x = 1\n" for i in range(5)})
+    with pytest.raises(FetchError, match="3 file limit"):
+        fetch(REF, commit, FetchLimits(max_files=3), remote=remote)
+
+
+def test_skips_are_counted_by_reason(git_repo):
+    remote, commit = git_repo(
+        {
+            "ok.py": "x = 1\n",
+            "blob.dat": b"\0\1\2",
+            "package-lock.json": "{}",
+            "node_modules/x/index.js": "x",
+            "gen.go": "// Code generated by protoc. DO NOT EDIT.\npackage x\n",
+            "huge.py": "x = 1\n" * 1000,
+            "bundle.js": "a" * 6000,
+        }
+    )
+    snapshot = fetch(REF, commit, FetchLimits(max_file_bytes=6500 - 501), remote=remote)
+    assert [f.path for f in snapshot.files] == ["ok.py"]
+    assert snapshot.skipped["binary"] == 1
+    assert snapshot.skipped["lockfile"] == 1
+    assert snapshot.skipped["generated"] == 1
+    assert snapshot.skipped["too large"] == 2
+    assert snapshot.skipped["vendored or tool folder"] == 1
+
+
+def test_split_lines_matches_github_numbering():
+    assert split_lines("a\x0cb\u2028c\nd\r\ne\n") == ["a\x0cb\u2028c", "d", "e"]
+
+
+def test_checkout_requires_a_full_hash(tmp_path: Path):
+    with pytest.raises(FetchError):
+        with checkout(REF, "main", FetchLimits(), remote="file:///x"):
+            pass

@@ -1,0 +1,145 @@
+"""File-level dependency graph: resolved imports plus references to uniquely named symbols."""
+
+from __future__ import annotations
+
+import posixpath
+import re
+from collections import Counter, defaultdict
+from dataclasses import dataclass
+
+from .chunker import ParsedFile
+from .languages import is_code, language_of
+
+_IDENT = re.compile(r"[A-Za-z_][A-Za-z0-9_]{3,}")
+_JS_EXTS = ("", ".ts", ".tsx", ".mts", ".js", ".jsx", ".mjs", ".cjs", "/index.ts", "/index.tsx", "/index.js")
+
+
+@dataclass(frozen=True)
+class Edge:
+    src: str
+    dst: str
+    kind: str  # import | reference
+    weight: int
+
+
+class ImportResolver:
+    """Maps import strings to files in the repo. Anything external resolves to nothing."""
+
+    def __init__(self, texts: dict[str, str]) -> None:
+        self.paths = set(texts)
+        self.by_dir: dict[str, list[str]] = defaultdict(list)
+        self.python: dict[str, str] = {}
+        self.java: dict[str, str] = {}
+        for path in sorted(texts):
+            self.by_dir[posixpath.dirname(path)].append(path)
+            if path.endswith(".py"):
+                module = path[:-3].removesuffix("/__init__").replace("/", ".")
+                self.python.setdefault(module, path)
+                for root in ("src.", "lib."):  # src layout: importable name omits the root
+                    if module.startswith(root):
+                        self.python.setdefault(module[len(root) :], path)
+            elif path.endswith(".java"):
+                tail = re.split(r"(?:^|/)java/", path)[-1]
+                self.java[tail[:-5].replace("/", ".")] = path
+        self.go_modules = {
+            m.group(1): posixpath.dirname(path)
+            for path, text in texts.items()
+            if posixpath.basename(path) == "go.mod" and (m := re.search(r"^module\s+(\S+)", text, re.M))
+        }
+
+    def resolve(self, path: str, raw: str) -> list[str]:
+        language = language_of(path)
+        if language == "python":
+            return self._python(path, raw)
+        if language in {"javascript", "typescript", "tsx"}:
+            return self._js(path, raw)
+        if language == "go":
+            return self._go(raw)
+        if language == "java":
+            name = raw.removeprefix("import ").removeprefix("static ").rstrip("; ")
+            return [self.java[name]] if name in self.java else []
+        if language == "rust":
+            return self._rust(path, raw)
+        return []
+
+    def _python(self, path: str, raw: str) -> list[str]:
+        if m := re.match(r"from\s+(\.*)([\w.]*)\s+import\s+(.+)", raw):
+            dots, module, names = m.groups()
+            if dots:
+                parts = posixpath.dirname(path).split("/") if posixpath.dirname(path) else []
+                parts = parts[: len(parts) - (len(dots) - 1)] if len(dots) > 1 else parts
+                module = ".".join([*parts, *([module] if module else [])])
+            targets = []
+            for name in re.findall(r"(\w+)(?:\s+as\s+\w+)?", names):
+                targets.append(self.python.get(f"{module}.{name}") or self.python.get(module))
+            return [t for t in dict.fromkeys(targets) if t]
+        modules = [part.split(" as ")[0].strip() for part in raw.removeprefix("import ").split(",")]
+        return [self.python[m] for m in modules if m in self.python]
+
+    def _js(self, path: str, raw: str) -> list[str]:
+        if not raw.startswith("."):
+            return []
+        base = posixpath.normpath(posixpath.join(posixpath.dirname(path), raw))
+        stem = re.sub(r"\.[cm]?jsx?$", "", base)  # TypeScript imports `./x.js` for `./x.ts`
+        for candidate in dict.fromkeys((base, stem)):
+            for ext in _JS_EXTS:
+                if candidate + ext in self.paths:
+                    return [candidate + ext]
+        return []
+
+    def _go(self, raw: str) -> list[str]:
+        for module, root in self.go_modules.items():
+            if raw == module or raw.startswith(module + "/"):
+                folder = posixpath.normpath(posixpath.join(root, raw[len(module) :].lstrip("/")))
+                folder = "" if folder == "." else folder
+                return [p for p in self.by_dir[folder] if p.endswith(".go") and not p.endswith("_test.go")]
+        return []
+
+    def _rust(self, path: str, raw: str) -> list[str]:
+        folder, name = posixpath.split(path)
+        if raw.startswith("mod "):
+            here = folder if name in {"lib.rs", "main.rs", "mod.rs"} else path[:-3]
+            options = [posixpath.join(here, f"{raw[4:]}{end}") for end in (".rs", "/mod.rs")]
+            return [o for o in options if o in self.paths][:1]
+        if m := re.search(r"crate::((?:\w+::)*\w+)", raw):
+            root = path.split("src/")[0] + "src/"
+            parts = m.group(1).split("::")
+            for n in range(len(parts), 0, -1):
+                for end in (".rs", "/mod.rs"):
+                    if (candidate := root + "/".join(parts[:n]) + end) in self.paths:
+                        return [candidate]
+        return []
+
+
+def build_edges(parsed: dict[str, ParsedFile], texts: dict[str, str]) -> list[Edge]:
+    resolver = ImportResolver(texts)
+    edges: Counter = Counter()
+    for path, result in parsed.items():
+        for raw in result.imports:
+            for target in resolver.resolve(path, raw):
+                if target != path:
+                    edges[path, target, "import"] += 1
+
+    # A name defined in exactly one file is an unambiguous link to that file. Names defined in several
+    # places are skipped: guessing would put false arrows in the diagram.
+    owners: dict[str, set[str]] = defaultdict(set)
+    for path, result in parsed.items():
+        for symbol in result.symbols:
+            owners[symbol.name].add(path)
+    unique = {name: next(iter(paths)) for name, paths in owners.items() if len(paths) == 1 and len(name) > 3}
+    for path in parsed:
+        if not is_code(language_of(path)):
+            continue
+        family = _family(path)
+        for name in set(_IDENT.findall(texts[path])):
+            target = unique.get(name)
+            if target and target != path and _family(target) == family:
+                edges[path, target, "reference"] += 1
+    return [Edge(s, d, k, w) for (s, d, k), w in sorted(edges.items())]
+
+
+def _family(path: str) -> str:
+    language = language_of(path)
+    if language in {"javascript", "typescript", "tsx"}:
+        return "js"
+    return "c" if language in {"c", "cpp"} else language
