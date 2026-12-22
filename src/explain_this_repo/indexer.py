@@ -10,6 +10,8 @@ import time
 from collections.abc import Callable
 from pathlib import Path
 
+import numpy as np
+
 from .chunker import Chunk, ParsedFile, chunk_file, window_chunks
 from .config import INDEX_VERSION, FetchLimits, cache_dir
 from .embed import DEFAULT_MODEL, MAX_EMBED_CHUNKS, Embedder, embedding_text, load_embedder
@@ -21,6 +23,7 @@ from .textproc import index_text
 
 log = logging.getLogger(__name__)
 Progress = Callable[[str], None]
+EMBED_SLICE = 256
 
 
 def index_path(ref: RepoRef, commit: str) -> Path:
@@ -28,7 +31,13 @@ def index_path(ref: RepoRef, commit: str) -> Path:
 
 
 def build_index(
-    snapshot: Snapshot, path: Path, *, embedder: Embedder | None, limits: FetchLimits, chunking: str = "code"
+    snapshot: Snapshot,
+    path: Path,
+    *,
+    embedder: Embedder | None,
+    limits: FetchLimits,
+    chunking: str = "code",
+    progress: Progress = lambda _: None,
 ) -> None:
     """Write a complete index to `path`, atomically. `chunking="lines"` is the eval baseline."""
     timings: dict[str, float] = {}
@@ -53,7 +62,7 @@ def build_index(
     lap("chunk_s")
     edges = build_edges(parsed, {f.path: f.text for f in snapshot.files})
     lap("graph_s")
-    vectors = embedder.documents([embedding_text(c) for c in chunks]) if embedder else None
+    vectors = _embed(chunks, embedder, progress) if embedder and chunks else None
     lap("embed_s")
 
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -107,6 +116,15 @@ def build_index(
         partial.unlink(missing_ok=True)
 
 
+def _embed(chunks: list[Chunk], embedder: Embedder, progress: Progress) -> np.ndarray:
+    """The slow step, so it reports how far it is."""
+    parts = []
+    for start in range(0, len(chunks), EMBED_SLICE):
+        progress(f"Embedding code sections: {100 * start // len(chunks)}%")
+        parts.append(embedder.documents([embedding_text(c) for c in chunks[start : start + EMBED_SLICE]]))
+    return np.concatenate(parts)
+
+
 def open_or_build(
     ref: RepoRef,
     *,
@@ -138,6 +156,6 @@ def open_or_build(
         except Exception as error:  # offline, disk full or a changed model hub: keyword search still works
             log.warning("Embedding model unavailable, using keyword search only: %s", type(error).__name__)
     progress(f"Indexing {len(snapshot.files):,} files")
-    build_index(snapshot, path, embedder=embedder, limits=limits)
+    build_index(snapshot, path, embedder=embedder, limits=limits, progress=progress)
     total = round(time.perf_counter() - started, 3)
     return Store(path), {"cached": False, "fetch_s": fetch_s, "total_s": total}

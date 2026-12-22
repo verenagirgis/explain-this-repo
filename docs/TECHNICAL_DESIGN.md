@@ -67,7 +67,9 @@ flowchart LR
 | `tools.py` | The agent's four read-only tools and the evidence ledger |
 | `citations.py` | Parse and validate `[path:start-end]` citations |
 | `agent.py` | Tool loop, limits, cost accounting |
+| `llm.py` | The one place that calls Claude: settings, refusal fallback, cost, errors |
 | `repomap.py` | Structured map from the LLM, diagram compiled from the real graph |
+| `service.py` | Open, map and ask; shared by both interfaces |
 | `server.py`, `cli.py` | Interfaces |
 
 ## 3. Indexing pipeline
@@ -78,7 +80,7 @@ flowchart LR
 4. **Select files.** Walk without following symlinks. Skip binaries, vendored and generated code, lockfiles, minified files and files over the size limit. Skips are counted and shown, never silent.
 5. **Chunk.** See below.
 6. **Graph.** Extract imports with tree-sitter and resolve them to repo files. Add reference edges where a uniquely named symbol is used in another file.
-7. **Embed.** Each chunk is embedded with a header (`path`, enclosing scope, name) using a local model.
+7. **Embed.** Each chunk is embedded with a header (`path`, enclosing scope, name) using a local model. This is the slow step, so it reports progress. Repos over 6,000 chunks skip it and use keyword search with structure priors.
 8. **Commit atomically.** Build in a temporary file, then rename. A crash never leaves a half-built index that looks valid.
 
 ### Chunking
@@ -99,12 +101,13 @@ Strategies share one interface and are compared in the eval:
 
 | Strategy | What it does |
 |---|---|
-| `lines` | BM25 over fixed line windows: the baseline without code-aware chunking |
 | `keyword` | BM25 (SQLite FTS5) over code-aware chunks, with identifiers split (`dispatchRequest` to `dispatch request`) |
 | `vector` | Cosine similarity over local embeddings, exact search |
 | `hybrid` | Reciprocal rank fusion of keyword and vector |
-| `hybrid+structure` | Hybrid plus priors from repo structure |
-| `...+rerank` | Any of these with a local cross-encoder over the top candidates |
+| `hybrid+structure` (**default**) | Hybrid, plus file-role weights and definitions of symbols the question names |
+| `...+rerank` | A local cross-encoder over the top 25 candidates |
+
+Each strategy can run over code-aware chunks or fixed line windows. The default reaches Recall@5 of 0.83 on the test questions; the baseline (BM25 over line windows) reaches 0.56. D3, D6 and D7 have the comparison.
 
 Vector search is brute force. The largest allowed repo has tens of thousands of chunks, where one matrix multiply takes milliseconds, so an ANN index would add a dependency and approximate results for no visible gain.
 
@@ -124,9 +127,13 @@ A hand-written loop over the Claude Messages API.
 
 **Evidence ledger.** Tools record every `(path, line)` they show the model. A citation is valid only if the file exists, the range is in bounds and at most 80 lines long, and the model was actually shown those lines. So a citation remembered from training data, or invented, is rejected mechanically.
 
-**Verification is a tool result.** `submit_answer` returns an error listing the bad citations and the model tries again. After two failed attempts, invalid citations are removed and the answer is marked unverified in the UI. The ledger proves that a citation is real and was read. It does not prove that it supports the claim, which is what the citation-accuracy eval measures.
+**Verification is a tool result.** `submit_answer` returns an error listing the bad citations and the model tries again. After two rejections, a third submission is accepted with its invalid citations removed and the answer is marked unverified in the UI. The ledger proves that a citation is real and was read. It does not prove that it supports the claim, which is what the citation-accuracy eval measures.
 
-**Limits** (per question, configurable): 14 model turns, $0.50, 180 seconds. When one is close, the loop asks for a final answer from the evidence so far. If the model still doesn't submit, the result is an explicit `limit_reached`, not a guess.
+**Limits** (per question, configurable): 14 model turns, $0.50, 180 seconds. When one is close, the loop asks for a final answer from the evidence so far. If the model still doesn't submit, the result is an explicit `limit_reached`, not a guess. Limits are checked before each call, so spending can pass the limit by at most one call.
+
+**`not_found` has a price too.** It is rejected until the model has searched at least twice, so giving up is never the easy way out.
+
+**Follow-ups.** The last three questions and answers are sent as plain conversation. The ledger starts empty for each question, so old citations must be read again.
 
 **Caching.** The conversation is append-only, so prompt caching makes every turn after the first mostly cache reads.
 
@@ -138,9 +145,9 @@ The repo map is a separate request. Its evidence pack (file tree, manifests, REA
 
 ## 7. Repo map and diagram
 
-The LLM groups files into components and explains them. **Code draws the arrows.** Each component names path prefixes, which are checked against the file list. Edges between components are then computed from the import and reference graph, and the Mermaid text is generated by code with escaped labels.
+The LLM groups files into components and explains them. **Code draws the arrows.** Each component names path prefixes, which are checked against the file list. Edges between components are then computed from the import graph (and from shared names only where imports can't tell, see D12), and the Mermaid text is generated by code with escaped labels.
 
-So the diagram always parses, cannot contain injected markup, and does not show a dependency that isn't in the code. Without an API key, components fall back to directories and the map still works.
+So the diagram always parses, cannot contain injected markup, and does not show a dependency that isn't in the code. Entry points and data-flow steps must point at real lines, and dependencies must appear in a manifest. Anything else is dropped. Without an API key, components fall back to directories and the map still works.
 
 ## 8. Failure modes
 
@@ -149,8 +156,8 @@ So the diagram always parses, cannot contain injected markup, and does not show 
 | Bad URL, missing or private repo | Clear error before any clone |
 | Repo too large or clone too slow | Process group killed, partial clone deleted, limit named |
 | Parser error or unsupported language | Line-window chunks for that file |
-| Embedding model can't be downloaded | Index is keyword-only, and says so |
-| Citation doesn't validate | Returned to the model; removed and flagged after two attempts |
+| Embedding model can't be downloaded, or repo too large to embed | Index is keyword-only, and says so |
+| Citation doesn't validate | Returned to the model twice; then removed, and the answer flagged |
 | Step, time or cost limit | Final-answer request, then `limit_reached` |
 | Model refusal | Server-side fallback model, then a visible `refused` status |
 | API error | SDK retries, then a typed error message with no stack trace |
@@ -177,6 +184,8 @@ So the diagram always parses, cannot contain injected markup, and does not show 
 
 **Unit tests** (no network, no key, on every push): URL validation, clone limits against local fixture repos, symlink and hook safety, chunk coverage and line exactness, retrieval behavior, citation parsing and validation, agent loop with a scripted fake model (limits, bad citations, refusal), diagram escaping, server security headers.
 
-**Retrieval eval** (no key): 16+ questions per repo on pinned commits of three repos in different languages and sizes. Gold labels are file and line ranges with an anchor string, so label drift is detected automatically. Metric: Recall@5 at chunk level, plus file-level recall and MRR. Questions are split into dev, used for tuning, and test, used for reporting.
+**Retrieval eval** (no key): 18 answerable questions per repo on pinned commits of three repos in different languages and sizes. Gold labels are file and line ranges with an anchor string, so label drift is detected automatically. Metric: Recall@5 at chunk level, plus file-level recall and MRR. Questions are split into dev, used for tuning, and test, used for reporting.
 
 **Answer eval** (needs a key): citation validity (mechanical), citation support (LLM judge sees only the claim and the cited lines), agreement with gold locations, correct "couldn't find" rate on questions the repo can't answer, wrongful abstention, latency and cost.
+
+Status: the retrieval eval has been run. The answer eval is built and its scoring code is tested, but it has not been run against the live API yet.

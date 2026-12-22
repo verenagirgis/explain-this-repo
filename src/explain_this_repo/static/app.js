@@ -266,7 +266,11 @@ async function ask(question) {
     if (mine !== session) return;
     pending.remove();
     const count = steps.children.length;
-    if (count) steps.replaceWith(el("details", {}, el("summary", { textContent: `${count} steps` }), steps));
+    if (count) {
+      const details = el("details", {}, el("summary", { textContent: count === 1 ? "1 step" : `${count} steps` }));
+      steps.replaceWith(details);
+      details.append(steps);
+    }
     if (!answer.verified) {
       block.append(el("p", { className: "warning", textContent: answer.citations.length
         ? "Some citations failed the check and were removed. Treat claims without a link as unconfirmed."

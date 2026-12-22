@@ -219,3 +219,9 @@ def test_tool_output_and_ledger_agree(store, embedder):
     assert {"name": "auth.py", "lines": 15, "defines": ["AuthError", "require_user"]} in listing["entries"]
     opened = json.loads(tools.run("open_file", {"path": "shop/app.py", "start_line": 2, "end_line": 3})[0])
     assert opened["code"] == "2\tfrom .orders import create_order\n3\tfrom .auth import require_user"
+
+
+def test_joined_citations_are_sent_back(ask):
+    answer, client = ask(reply(OPEN_AUTH), reply(submit("Auth [shop/auth.py:9-10, 12-13].")), reply(submit(GOOD)))
+    assert "one bracket per place" in client.requests[2]["messages"][-1]["content"][0]["content"]
+    assert answer.verified

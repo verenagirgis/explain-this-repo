@@ -64,6 +64,11 @@ def problem(c: Citation, store: Store, ledger: Ledger) -> str | None:
     return None
 
 
+def malformed(text: str) -> list[str]:
+    """Brackets that look like citations but can't be checked, such as `[a.py:1-2, b.py:3-4]`."""
+    return re.findall(r"\[[^\[\]\n]*\.\w+:L?\d[^\[\]\n]*\](?!\()", _CITATION.sub("", text))
+
+
 def normalize(text: str) -> str:
     """Rewrite every citation in the one form the UI links."""
     return _CITATION.sub(lambda m: str(_citation(m)), text)

@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from explain_this_repo.citations import Citation, Ledger, normalize, parse, permalink, problem, remove
+from explain_this_repo.citations import Citation, Ledger, malformed, normalize, parse, permalink, problem, remove
 
 
 @pytest.mark.parametrize(
@@ -51,3 +51,8 @@ def test_permalink_is_pinned_and_escaped():
     url = permalink("https://github.com/acme/shop", "a" * 40, Citation("app/[id]/a b#.py", 2, 3))
     assert url == f"https://github.com/acme/shop/blob/{'a' * 40}/app/%5Bid%5D/a%20b%23.py#L2-L3"
     assert "?plain=1#L1-L2" in permalink("https://x", "c", Citation("README.md", 1, 2))
+
+
+def test_brackets_that_cannot_be_checked_are_reported():
+    text = "Good [a.py:1-2]. Joined [a.py:1-2, b.py:3-4]. List [a.py:1-2,7]. Fine [see notes], [x](http://h.io:80)."
+    assert malformed(text) == ["[a.py:1-2, b.py:3-4]", "[a.py:1-2,7]"]

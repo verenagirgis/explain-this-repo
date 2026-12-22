@@ -8,7 +8,7 @@ from collections.abc import Callable
 from dataclasses import asdict, dataclass, field
 from typing import Any
 
-from .citations import Citation, normalize, parse, permalink, problem, remove
+from .citations import Citation, malformed, normalize, parse, permalink, problem, remove
 from .config import AgentLimits, answer_model
 from .llm import LLMError, call, cost_of, text_of
 from .retrieval import Retriever
@@ -217,6 +217,7 @@ class Agent:
         cited = parse(text)
         problems = {c: p for c in cited if (p := problem(c, self.store, tools.ledger))}
         errors = list(problems.values())
+        errors += [f"{m}: use one bracket per place, as in [path/to/file.py:10-24]" for m in malformed(text)]
         if status == "answered" and not cited:
             errors.append("An answer needs citations such as [path/to/file.py:10-24].")
         if status == "not_found" and tools.calls["search_code"] < 2:

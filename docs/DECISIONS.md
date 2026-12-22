@@ -1,6 +1,8 @@
 # Decision log
 
-One entry per significant decision: context, options, choice, why, tradeoffs, and what would change it. Entries marked **Pending eval** were left open on purpose until there were numbers.
+One entry per significant decision: context, options, choice, why, tradeoffs, and what would change it. D3, D6 and D7 were left open until there were numbers.
+
+**How to read the retrieval numbers.** They come from `python evals/retrieval_eval.py`: 54 answerable questions on pinned commits of flask, gin and hono. 18 are the dev split, used for tuning. 36 are the test split, used for reporting. One test question is worth 2.8 points, so differences under about 10 points are not conclusive. For close calls the entries also give paired counts: on how many of the 54 questions one setup beat the other. The full table is in [evals/results/retrieval.md](../evals/results/retrieval.md).
 
 ## D1. Own the agent loop on the Messages API
 
@@ -18,16 +20,27 @@ One entry per significant decision: context, options, choice, why, tradeoffs, an
 - **Choice.** Opus 5.6 at `medium` effort for answers and maps; Sonnet 5.6 as the eval judge. `EXPLAIN_MODEL` overrides it.
 - **Why.** Wrong answers are the expensive failure. Prompt caching ($0.20 per million cached tokens) removes most of the input cost of an agent loop. The judge is a different model from the one being graded.
 - **Tradeoffs.** Roughly twice the token price of Sonnet. Judge and answerer are from one vendor, so they can share blind spots.
-- **What would change it.** Eval results showing a cheaper model holds citation accuracy.
+- **Status.** The answer eval has not been run yet (it needs a key), so this choice rests on price and reasoning, not on measurements of ours.
+- **What would change it.** The answer eval showing that Sonnet 5.6 or Haiku 5.5 holds citation accuracy. `EXPLAIN_MODEL=claude-sonnet-5-6 python evals/answer_eval.py` tests it.
 
 ## D3. Code-aware chunks from tree-sitter
 
 - **Context.** A chunk is the unit of retrieval and usually of citation.
 - **Options.** (a) Fixed line windows. (b) Syntax-aware chunks by function, class and type. (c) Whole files.
 - **Choice.** (b), with (a) as the fallback for prose, config and unknown languages.
-- **Why.** A window cuts functions in half and mixes unrelated ones, so a hit has ragged boundaries. A syntax chunk is a complete thought with a name, and its name and scope are searchable. The eval includes the `lines` baseline to test this rather than assume it.
-- **Tradeoffs.** A grammar and node table per language; long functions still need splitting.
-- **What would change it.** The baseline matching it in Recall@5.
+- **What I expected.** Code-aware chunks would clearly beat line windows on recall.
+- **What the eval showed.** They didn't. It is a tie:
+
+| Same retrieval, different chunks | Dev R@5 | Test R@5 | Test MRR |
+|---|---:|---:|---:|
+| Hybrid + structure, line windows | 0.50 | **0.89** | 0.61 |
+| Hybrid + structure, code-aware | **0.53** | 0.83 | **0.66** |
+
+  Code-aware chunks win on 4 questions and lose on 6. BM25 alone is also a tie (0.57 and 0.56 on test).
+- **Why keep them.** For reasons other than recall. The hit is a whole named function, so citations have clean boundaries. The symbol table that comes from the same parse powers `find_references`, the "names a symbol" ranking signal, the outline in the repo map and the diagram. The first relevant hit also ranks slightly higher (MRR). None of that justifies a claim that they improve recall.
+- **A fix the eval forced.** The first version produced many tiny fragments (a lone import, a closing registration line), which crowded the results. Unnamed fragments under 6 lines now join a neighbor.
+- **Tradeoffs.** A grammar and node table per language; long functions still need splitting; more code than a window function.
+- **What would change it.** A larger question set showing that line windows really are better. A hybrid (search windows, then snap to the enclosing function) would be the next thing to try.
 
 ## D4. Official grammar wheels, not a language pack
 
@@ -46,18 +59,48 @@ One entry per significant decision: context, options, choice, why, tradeoffs, an
 - **Tradeoffs.** No sharing across machines; vector search is linear in chunks.
 - **What would change it.** Searching across many repos at once, or millions of chunks.
 
-## D6. Local embeddings
+## D6. Local embeddings with bge-small
 
 - **Context.** Anthropic has no embeddings API; its docs point to third-party providers. The user has only an Anthropic key.
-- **Options.** (a) Hosted code embeddings, which need a second account and key. (b) A local ONNX model through `fastembed`. (c) No embeddings.
-- **Choice.** (b). **Pending eval:** which model, and whether vectors earn their place.
-- **Why.** No extra key, no per-repo cost, repo text stays on the machine, and evals are reproducible.
-- **Tradeoffs.** CPU time during indexing, a one-time model download, and weaker quality than the best hosted models.
-- **What would change it.** A hosted model showing a large Recall@5 gain.
+- **Options.** (a) Hosted code embeddings, which need a second account and key. (b) A local ONNX model through `fastembed`: `potion-retrieval-32M` (static, about 11,000 chunks per second) or `bge-small-en-v1.5` (transformer, 30 to 70 per second). (c) No embeddings.
+- **Choice.** (b) with bge-small. Repos over 6,000 chunks skip embedding and use keyword search with structure priors.
+- **Why local.** No extra key, no per-repo cost, repo text stays on the machine, and evals are reproducible.
+- **Why bge-small.** The fast model was not worth having:
 
-## D7. Retrieval strategy
+| All with structure priors, code-aware chunks | Dev R@5 | Test R@5 |
+|---|---:|---:|
+| No vectors | 0.28 | 0.78 |
+| Static model | 0.42 | 0.67 |
+| bge-small | **0.53** | **0.83** |
 
-**Pending eval.** Candidates: `lines`, `keyword`, `vector`, `hybrid`, `hybrid+structure`, each with and without re-ranking.
+  bge-small beats "no vectors" on 10 questions and loses on 2. The test-split gain alone (two questions) would not be convincing.
+- **Tradeoffs.** Embedding is over 95% of indexing time: 28 s for flask or gin and 73 s for hono on a laptop, up to 2 minutes when it is busy. It is paid once per commit. bge-small is an English text model, not a code model.
+- **Considered and rejected.** Not embedding test files, which would cut 36 to 55% of the work. It cost one dev question and changed nothing on test. The saving is real, but it makes the index harder to reason about.
+- **What would change it.** Users who mostly open new repos (then: answer from keyword search at once and add vectors in the background), or a hosted code model with a large recall gain.
+
+## D7. Hybrid retrieval with structure priors, no re-ranker
+
+- **Context.** The agent's first search decides how many turns, dollars and seconds a question takes.
+- **Options and results.** Code-aware chunks; vectors are bge-small.
+
+| Setup | Dev R@5 | Test R@5 | Test MRR | Median ms |
+|---|---:|---:|---:|---:|
+| BM25 over line windows (baseline) | 0.28 | 0.56 | 0.26 | 1 |
+| BM25 | 0.14 | 0.57 | 0.37 | 1 |
+| Vector | 0.14 | 0.58 | 0.37 | 11 |
+| Hybrid (reciprocal rank fusion) | 0.22 | 0.62 | 0.44 | 16 |
+| BM25 + structure | 0.28 | 0.78 | 0.59 | 1 |
+| **Hybrid + structure** | **0.53** | **0.83** | **0.66** | 15 |
+| Hybrid + structure + re-rank | 0.36 | 0.61 | 0.41 | 479 |
+
+- **Choice.** Hybrid + structure. Against the baseline it is better on 18 questions and worse on 2.
+- **What "structure" means.** Two signals from the repo itself. A file's role (source, config, docs, example, test) scales its score, unless the question asks about that role. And if the question names an identifier, the chunk that defines it is added as a third ranking.
+- **Why it works.** Tests and docs repeat the vocabulary of a feature more often than its implementation does, so plain similarity prefers them. Adding structure to the hybrid is better on 15 questions and worse on none, a bigger effect than adding vectors.
+- **Why fusion by rank.** BM25 and cosine scores have different scales. Reciprocal rank fusion ignores scores, so there is nothing to calibrate.
+- **Why no re-ranker.** The cross-encoder (`ms-marco-MiniLM-L-6-v2`) made results worse on 14 questions and better on 2, at 30 times the latency. It is trained on web passages and discards the structure signal. The agent itself is a far better re-ranker: it reads 8 results and searches again.
+- **Tuning.** On dev only. The one change that mattered was candidate depth: 200 per ranker, not 50, because a source chunk that is crowded out of the pool by tests can't be promoted. A file-level signal and other field weights moved results by one question or less, so I left them out.
+- **Tradeoffs.** The role weights are hand-set. A repo with unusual folders (production code under `examples/`) is ranked wrongly. hono is the weak spot at 0.58: many adapters contain near-identical code.
+- **What would change it.** A code-trained re-ranker, or enough real questions to learn the weights.
 
 ## D8. Citations are enforced by code
 
@@ -90,3 +133,20 @@ One entry per significant decision: context, options, choice, why, tradeoffs, an
 - **Why.** There is one screen. No build step means a reviewer runs it with one command, and a strict CSP is simple. Streamlit makes the split view with clickable citations awkward.
 - **Tradeoffs.** Hand-written DOM code; not a base for a large front end.
 - **What would change it.** Multiple views, auth or a team working on the UI.
+
+## D12. Arrows need an import
+
+- **Context.** The first diagram linked files whenever one mentioned a name that only the other defined. On gin it drew `render` depending on `context.go`, which is backwards.
+- **Options.** (a) Imports only. (b) Imports plus shared names. (c) Imports, plus shared names only where the language gives no import to look at.
+- **Choice.** (c). For Python, JavaScript, TypeScript, Go, Java and Rust, an arrow needs a resolved import. Shared names count only between files of one Go or Java package, and for languages whose imports aren't resolved (C, C++, C#, PHP, Ruby).
+- **Why.** A missing arrow is a gap. A wrong arrow is misinformation, in the part of the product that looks most authoritative. The UI also lists an example file pair for each arrow.
+- **Tradeoffs.** Go imports name a package, not a file, so an import links to every file in that package.
+- **What would change it.** Type-aware analysis (SCIP or LSP indexes).
+
+## D13. How answers are evaluated
+
+- **Context.** "Did it answer well?" mixes several questions that fail for different reasons.
+- **Choice.** Four separate measures. (1) Validity: does the citation exist, and was it read? Checked by code. (2) Support: do the cited lines prove the claim? Judged by Sonnet 5.6, which sees only the claim and those lines, not the question or the rest of the answer. (3) Agreement with hand-labeled locations. (4) Behavior on 12 questions the repo cannot answer, together with wrongful "couldn't find" on the other 54, because either number alone is easy to game.
+- **Why a judge.** Support needs reading. Hiding everything but the evidence stops the judge from using what it knows about these famous repos.
+- **Tradeoffs.** The judge can be wrong, and it is from the same vendor as the answerer. Labels were drafted by Claude from reading the source at the pinned commits, and nobody else has reviewed them yet. Labels name one good location; another can be equally right, so (3) understates quality.
+- **What would change it.** A human-graded sample, to measure how often the judge agrees with a person. That is the first thing to add.
