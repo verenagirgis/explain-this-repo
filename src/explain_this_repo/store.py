@@ -101,6 +101,14 @@ class Store:
     def chunks(self) -> dict[int, ChunkRow]:
         return {r[0]: ChunkRow(*r) for r in self.query(_CHUNK_SQL + " ORDER BY c.id")}
 
+    def chunks_covering(self, path: str, line: int) -> list[int]:
+        rows = self.query(
+            """SELECT c.id FROM chunks c JOIN files f ON f.id = c.file_id
+               WHERE f.path = ? AND c.start_line <= ? AND c.end_line >= ?""",
+            (path, line, line),
+        )
+        return [r[0] for r in rows]
+
     def symbols(self, name: str | None = None) -> list[Symbol]:
         sql = """SELECT s.name, s.scope, s.kind, f.path, s.start_line, s.end_line
                  FROM symbols s JOIN files f ON f.id = s.file_id"""

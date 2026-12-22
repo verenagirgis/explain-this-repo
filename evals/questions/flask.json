@@ -1,0 +1,305 @@
+{
+ "repo": "pallets/flask",
+ "commit": "49943b5a94413a530761350f04e896f76e8d620e",
+ "language": "Python",
+ "questions": [
+  {
+   "id": "flask-01",
+   "split": "dev",
+   "type": "locate",
+   "question": "How is the session cookie signed, and how are old secret keys still accepted?",
+   "gold": [
+    {
+     "path": "src/flask/sessions.py",
+     "start": 303,
+     "end": 321,
+     "anchor": "SECRET_KEY_FALLBACKS"
+    }
+   ]
+  },
+  {
+   "id": "flask-02",
+   "split": "dev",
+   "type": "trace",
+   "question": "What happens between the WSGI server calling the app and a view function running?",
+   "gold": [
+    {
+     "path": "src/flask/app.py",
+     "start": 1653,
+     "end": 1677,
+     "anchor": "self.full_dispatch_request(ctx)"
+    },
+    {
+     "path": "src/flask/app.py",
+     "start": 1045,
+     "end": 1054,
+     "anchor": "self.dispatch_request(ctx)"
+    }
+   ]
+  },
+  {
+   "id": "flask-03",
+   "split": "dev",
+   "type": "behavior",
+   "question": "What can a view return, and how is that turned into a response?",
+   "gold": [
+    {
+     "path": "src/flask/app.py",
+     "start": 1324,
+     "end": 1407,
+     "anchor": "isinstance(rv, tuple)"
+    }
+   ]
+  },
+  {
+   "id": "flask-04",
+   "split": "dev",
+   "type": "locate",
+   "question": "Where does the command line tool guess which application object to load?",
+   "gold": [
+    {
+     "path": "src/flask/cli.py",
+     "start": 41,
+     "end": 91,
+     "anchor": "\"app\", \"application\""
+    }
+   ]
+  },
+  {
+   "id": "flask-05",
+   "split": "dev",
+   "type": "extend",
+   "question": "How would I store sessions on the server instead of in the cookie?",
+   "gold": [
+    {
+     "path": "src/flask/sessions.py",
+     "start": 249,
+     "end": 261,
+     "anchor": "def open_session"
+    },
+    {
+     "path": "src/flask/sessions.py",
+     "start": 263,
+     "end": 270,
+     "anchor": "def save_session"
+    }
+   ]
+  },
+  {
+   "id": "flask-06",
+   "split": "dev",
+   "type": "behavior",
+   "question": "If an app template and a blueprint template have the same name, which one wins?",
+   "gold": [
+    {
+     "path": "src/flask/templating.py",
+     "start": 88,
+     "end": 106,
+     "anchor": "self.app.iter_blueprints()"
+    }
+   ]
+  },
+  {
+   "id": "flask-07",
+   "split": "test",
+   "type": "behavior",
+   "question": "What error do I get if I write to the session without configuring a secret key?",
+   "gold": [
+    {
+     "path": "src/flask/sessions.py",
+     "start": 89,
+     "end": 96,
+     "anchor": "secret_key"
+    }
+   ]
+  },
+  {
+   "id": "flask-08",
+   "split": "test",
+   "type": "behavior",
+   "question": "In what order do before-request callbacks run, and can one of them stop the request?",
+   "gold": [
+    {
+     "path": "src/flask/app.py",
+     "start": 1423,
+     "end": 1439,
+     "anchor": "before_request_funcs"
+    }
+   ]
+  },
+  {
+   "id": "flask-09",
+   "split": "test",
+   "type": "locate",
+   "question": "How are environment variables with a common prefix loaded into configuration, including nested values?",
+   "gold": [
+    {
+     "path": "src/flask/config.py",
+     "start": 152,
+     "end": 185,
+     "anchor": "split(\"__\")"
+    }
+   ]
+  },
+  {
+   "id": "flask-10",
+   "split": "test",
+   "type": "behavior",
+   "question": "How does Flask run async views under WSGI?",
+   "gold": [
+    {
+     "path": "src/flask/app.py",
+     "start": 1108,
+     "end": 1143,
+     "anchor": "asgiref"
+    }
+   ]
+  },
+  {
+   "id": "flask-11",
+   "split": "test",
+   "type": "behavior",
+   "question": "How are dates and UUIDs converted when returning JSON?",
+   "gold": [
+    {
+     "path": "src/flask/json/provider.py",
+     "start": 108,
+     "end": 121,
+     "anchor": "uuid.UUID"
+    }
+   ]
+  },
+  {
+   "id": "flask-12",
+   "split": "test",
+   "type": "behavior",
+   "question": "When several error handlers could match an exception, how is one chosen?",
+   "gold": [
+    {
+     "path": "src/flask/sansio/app.py",
+     "start": 869,
+     "end": 892,
+     "anchor": "__mro__"
+    }
+   ]
+  },
+  {
+   "id": "flask-13",
+   "split": "test",
+   "type": "locate",
+   "question": "Where are flashed messages kept until they are displayed?",
+   "gold": [
+    {
+     "path": "src/flask/helpers.py",
+     "start": 348,
+     "end": 350,
+     "anchor": "_flashes"
+    },
+    {
+     "path": "src/flask/helpers.py",
+     "start": 391,
+     "end": 399,
+     "anchor": "session.pop(\"_flashes\")"
+    }
+   ]
+  },
+  {
+   "id": "flask-14",
+   "split": "test",
+   "type": "behavior",
+   "question": "Which wins: a value in a .env file or one already set in the environment?",
+   "gold": [
+    {
+     "path": "src/flask/cli.py",
+     "start": 745,
+     "end": 763,
+     "anchor": "if key in os.environ"
+    }
+   ]
+  },
+  {
+   "id": "flask-15",
+   "split": "test",
+   "type": "behavior",
+   "question": "How is the maximum request body size enforced or configured?",
+   "gold": [
+    {
+     "path": "src/flask/wrappers.py",
+     "start": 60,
+     "end": 90,
+     "anchor": "MAX_CONTENT_LENGTH"
+    }
+   ]
+  },
+  {
+   "id": "flask-16",
+   "split": "test",
+   "type": "trace",
+   "question": "How are nested blueprints registered, and how are their URL prefixes combined?",
+   "gold": [
+    {
+     "path": "src/flask/sansio/blueprints.py",
+     "start": 273,
+     "end": 377,
+     "anchor": "url_prefix"
+    }
+   ]
+  },
+  {
+   "id": "flask-17",
+   "split": "test",
+   "type": "behavior",
+   "question": "Do teardown callbacks still run if one of them raises an error?",
+   "gold": [
+    {
+     "path": "src/flask/app.py",
+     "start": 1496,
+     "end": 1507,
+     "anchor": "_CollectErrors()"
+    }
+   ]
+  },
+  {
+   "id": "flask-18",
+   "split": "test",
+   "type": "trace",
+   "question": "At what point is the session opened relative to URL matching?",
+   "gold": [
+    {
+     "path": "src/flask/ctx.py",
+     "start": 436,
+     "end": 444,
+     "anchor": "self._get_session()"
+    }
+   ]
+  },
+  {
+   "id": "flask-19",
+   "split": "test",
+   "type": "absent",
+   "question": "Where is per-client rate limiting implemented?",
+   "gold": []
+  },
+  {
+   "id": "flask-20",
+   "split": "test",
+   "type": "absent",
+   "question": "How does the OAuth login flow exchange the authorization code for a token?",
+   "gold": []
+  },
+  {
+   "id": "flask-21",
+   "split": "test",
+   "type": "absent",
+   "question": "Where are recurring background jobs scheduled?",
+   "gold": []
+  },
+  {
+   "id": "flask-22",
+   "split": "test",
+   "type": "absent",
+   "question": "Which module generates the OpenAPI schema for the routes?",
+   "gold": []
+  }
+ ]
+}

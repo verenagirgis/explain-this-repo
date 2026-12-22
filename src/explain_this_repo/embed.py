@@ -13,7 +13,10 @@ from .config import cache_dir
 
 log = logging.getLogger(__name__)
 
-DEFAULT_MODEL = "minishlab/potion-retrieval-32M"
+DEFAULT_MODEL = "BAAI/bge-small-en-v1.5"
+# About 70 chunks per second on a laptop CPU. Past this size indexing would take minutes, and keyword search
+# with structure priors is the second-best setup in the eval, so large repos use that alone.
+MAX_EMBED_CHUNKS = 10_000
 MAX_EMBED_CHARS = 2_000
 
 

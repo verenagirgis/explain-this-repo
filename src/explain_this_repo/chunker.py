@@ -8,7 +8,7 @@ Invariants, checked by property tests:
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 from tree_sitter import Node
 
@@ -16,6 +16,7 @@ from .fetch import split_lines
 from .languages import SPECS, Spec, language_of, parse, text_of
 
 MAX_LINES = 80
+MIN_LINES = 6  # unnamed fragments shorter than this join a neighbor
 MAX_CHARS = 6_000
 WINDOW_LINES = 50
 WINDOW_OVERLAP = 10
@@ -219,6 +220,35 @@ class _FileChunker:
             self.emit(cursor, end, filler, "", scope)
 
 
+def _absorb_fragments(chunks: list[Chunk], lines: list[str]) -> list[Chunk]:
+    """Join tiny unnamed fragments to the chunk that follows them (or precedes, at the end).
+
+    A two-line import header or a stray class attribute scores well in BM25 because it is short, and pushes
+    real functions out of the results.
+    """
+    out: list[Chunk] = []
+
+    def join(first: Chunk, second: Chunk, named: Chunk) -> Chunk | None:
+        size = second.end_line - first.start_line + 1
+        text = "\n".join(lines[first.start_line - 1 : second.end_line])
+        if size > MAX_LINES or len(text) > MAX_CHARS:
+            return None
+        return replace(named, start_line=first.start_line, end_line=second.end_line, text=text)
+
+    for chunk in chunks:
+        if out and _is_fragment(out[-1]) and (merged := join(out[-1], chunk, chunk)):
+            out[-1] = merged
+        else:
+            out.append(chunk)
+    if len(out) > 1 and _is_fragment(out[-1]) and (merged := join(out[-2], out[-1], out[-2])):
+        out[-2:] = [merged]
+    return out
+
+
+def _is_fragment(chunk: Chunk) -> bool:
+    return not chunk.name and chunk.end_line - chunk.start_line + 1 < MIN_LINES
+
+
 def _imports(root: Node, spec: Spec) -> list[str]:
     """Collect raw import targets. Resolution to files happens in graph.py."""
     found: list[str] = []
@@ -273,5 +303,6 @@ def chunk_file(path: str, text: str) -> ParsedFile:
     lines = split_lines(text)
     chunker = _FileChunker(path, lines, spec)
     chunker.walk(tree.root_node.children, 1, len(lines), "", "module")
+    chunker.out.chunks = _absorb_fragments(chunker.out.chunks, lines)
     chunker.out.imports = _imports(tree.root_node, spec)
     return chunker.out

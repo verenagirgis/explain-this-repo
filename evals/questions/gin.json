@@ -1,0 +1,317 @@
+{
+ "repo": "gin-gonic/gin",
+ "commit": "fb80bbdcf8d22f4e2fdc49adaae49ea2b58509f7",
+ "language": "Go",
+ "questions": [
+  {
+   "id": "gin-01",
+   "split": "dev",
+   "type": "trace",
+   "question": "What happens to a request from the moment the server receives it until a handler runs?",
+   "gold": [
+    {
+     "path": "gin.go",
+     "start": 768,
+     "end": 781,
+     "anchor": "engine.pool.Get()"
+    },
+    {
+     "path": "gin.go",
+     "start": 813,
+     "end": 831,
+     "anchor": "root.getValue"
+    }
+   ]
+  },
+  {
+   "id": "gin-02",
+   "split": "dev",
+   "type": "behavior",
+   "question": "How does middleware pass control to the next handler, and how can it stop the chain?",
+   "gold": [
+    {
+     "path": "context.go",
+     "start": 197,
+     "end": 205,
+     "anchor": "c.index++"
+    },
+    {
+     "path": "context.go",
+     "start": 216,
+     "end": 218,
+     "anchor": "abortIndex"
+    }
+   ]
+  },
+  {
+   "id": "gin-03",
+   "split": "dev",
+   "type": "locate",
+   "question": "Where are username and password credentials checked, and is it safe from timing attacks?",
+   "gold": [
+    {
+     "path": "auth.go",
+     "start": 32,
+     "end": 45,
+     "anchor": "ConstantTimeCompare"
+    }
+   ]
+  },
+  {
+   "id": "gin-04",
+   "split": "dev",
+   "type": "behavior",
+   "question": "How is the real client address determined behind a load balancer?",
+   "gold": [
+    {
+     "path": "context.go",
+     "start": 1003,
+     "end": 1054,
+     "anchor": "validateHeader"
+    },
+    {
+     "path": "gin.go",
+     "start": 567,
+     "end": 586,
+     "anchor": "isTrustedProxy"
+    }
+   ]
+  },
+  {
+   "id": "gin-05",
+   "split": "dev",
+   "type": "behavior",
+   "question": "What does the server do when a handler panics?",
+   "gold": [
+    {
+     "path": "recovery.go",
+     "start": 53,
+     "end": 101,
+     "anchor": "recover()"
+    }
+   ]
+  },
+  {
+   "id": "gin-06",
+   "split": "dev",
+   "type": "extend",
+   "question": "How would I add a new response format of my own?",
+   "gold": [
+    {
+     "path": "render/render.go",
+     "start": 10,
+     "end": 15,
+     "anchor": "type Render interface"
+    },
+    {
+     "path": "context.go",
+     "start": 1214,
+     "end": 1228,
+     "anchor": "r.Render"
+    }
+   ]
+  },
+  {
+   "id": "gin-07",
+   "split": "test",
+   "type": "behavior",
+   "question": "How can request logging be turned off for certain paths?",
+   "gold": [
+    {
+     "path": "logger.go",
+     "start": 265,
+     "end": 287,
+     "anchor": "skip[path]"
+    }
+   ]
+  },
+  {
+   "id": "gin-08",
+   "split": "test",
+   "type": "behavior",
+   "question": "How does static file serving avoid showing directory contents?",
+   "gold": [
+    {
+     "path": "fs.go",
+     "start": 32,
+     "end": 50,
+     "anchor": "disables directory listing"
+    }
+   ]
+  },
+  {
+   "id": "gin-09",
+   "split": "test",
+   "type": "locate",
+   "question": "How is JSON output protected against array hijacking?",
+   "gold": [
+    {
+     "path": "render/json.go",
+     "start": 94,
+     "end": 109,
+     "anchor": "r.Prefix"
+    }
+   ]
+  },
+  {
+   "id": "gin-10",
+   "split": "test",
+   "type": "behavior",
+   "question": "How can the request body be bound more than once?",
+   "gold": [
+    {
+     "path": "context.go",
+     "start": 956,
+     "end": 971,
+     "anchor": "BodyBytesKey"
+    }
+   ]
+  },
+  {
+   "id": "gin-11",
+   "split": "test",
+   "type": "locate",
+   "question": "How are routes stored, and what happens when two wildcard routes conflict?",
+   "gold": [
+    {
+     "path": "tree.go",
+     "start": 135,
+     "end": 250,
+     "anchor": "conflicts with existing wildcard"
+    }
+   ]
+  },
+  {
+   "id": "gin-12",
+   "split": "test",
+   "type": "behavior",
+   "question": "What happens when a URL has an extra or missing slash at the end?",
+   "gold": [
+    {
+     "path": "gin.go",
+     "start": 892,
+     "end": 906,
+     "anchor": "X-Forwarded-Prefix"
+    },
+    {
+     "path": "gin.go",
+     "start": 832,
+     "end": 840,
+     "anchor": "RedirectTrailingSlash"
+    }
+   ]
+  },
+  {
+   "id": "gin-13",
+   "split": "test",
+   "type": "behavior",
+   "question": "How is the framework switched between debug and production behavior?",
+   "gold": [
+    {
+     "path": "mode.go",
+     "start": 52,
+     "end": 78,
+     "anchor": "EnvGinMode"
+    }
+   ]
+  },
+  {
+   "id": "gin-14",
+   "split": "test",
+   "type": "behavior",
+   "question": "What status code is returned when binding a request fails and the body was too big?",
+   "gold": [
+    {
+     "path": "context.go",
+     "start": 836,
+     "end": 855,
+     "anchor": "StatusRequestEntityTooLarge"
+    }
+   ]
+  },
+  {
+   "id": "gin-15",
+   "split": "test",
+   "type": "locate",
+   "question": "How are default values applied when form fields are missing?",
+   "gold": [
+    {
+     "path": "binding/form_mapping.go",
+     "start": 179,
+     "end": 199,
+     "anchor": "defaultValue"
+    }
+   ]
+  },
+  {
+   "id": "gin-16",
+   "split": "test",
+   "type": "locate",
+   "question": "Where are uploaded files written to disk, and what directory permissions are used?",
+   "gold": [
+    {
+     "path": "context.go",
+     "start": 733,
+     "end": 772,
+     "anchor": "0o750"
+    }
+   ]
+  },
+  {
+   "id": "gin-17",
+   "split": "test",
+   "type": "behavior",
+   "question": "How are slices of structs validated?",
+   "gold": [
+    {
+     "path": "binding/default_validator.go",
+     "start": 47,
+     "end": 76,
+     "anchor": "reflect.Slice"
+    }
+   ]
+  },
+  {
+   "id": "gin-18",
+   "split": "test",
+   "type": "behavior",
+   "question": "When is a 405 returned instead of a 404?",
+   "gold": [
+    {
+     "path": "gin.go",
+     "start": 844,
+     "end": 870,
+     "anchor": "HandleMethodNotAllowed"
+    }
+   ]
+  },
+  {
+   "id": "gin-19",
+   "split": "test",
+   "type": "absent",
+   "question": "Where are CSRF tokens generated and verified?",
+   "gold": []
+  },
+  {
+   "id": "gin-20",
+   "split": "test",
+   "type": "absent",
+   "question": "How are GraphQL queries resolved?",
+   "gold": []
+  },
+  {
+   "id": "gin-21",
+   "split": "test",
+   "type": "absent",
+   "question": "Which component runs scheduled cron jobs?",
+   "gold": []
+  },
+  {
+   "id": "gin-22",
+   "split": "test",
+   "type": "absent",
+   "question": "Where is the Redis connection pool configured?",
+   "gold": []
+  }
+ ]
+}

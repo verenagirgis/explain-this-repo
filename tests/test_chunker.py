@@ -46,8 +46,15 @@ def assert_exact_cover(path, text):
 
 
 def test_function_chunk_includes_comment_and_decorator():
-    chunk = by_symbol("a.py", PY)["area"]
-    assert (chunk.start_line, chunk.end_line, chunk.kind) == (6, 10, "function")
+    filler = "".join(f"X{i} = {i}\n" for i in range(10))
+    chunk = by_symbol("a.py", filler + PY)["area"]
+    assert (chunk.start_line, chunk.end_line, chunk.kind) == (16, 20, "function")
+
+
+def test_tiny_unnamed_fragments_join_a_neighbor():
+    """Otherwise a two-line import header outranks real functions, because BM25 favors short text."""
+    chunks = chunk_file("a.ts", "import a from 'a'\n\nfunction f() {\n  return a\n}\n\nexport default f\n").chunks
+    assert [(c.name, c.start_line, c.end_line) for c in chunks] == [("f", 1, 7)]
 
 
 def test_small_class_is_one_chunk_but_methods_are_symbols():
@@ -96,8 +103,8 @@ def test_languages(path, text, expected):
 
 
 def test_line_numbers_survive_unicode_and_form_feeds():
-    text = "# caf\u00e9 \U0001f600\n\x0c\nx = '\u2028'\n\ndef f():\n    return 1\n"
-    assert by_symbol("u.py", text)["f"].start_line == 5
+    text = "# caf\u00e9 \U0001f600\n\x0c\nx = '\u2028'\n" + "y = 1\n" * 6 + "\ndef f():\n    return 1\n"
+    assert by_symbol("u.py", text)["f"].start_line == 11
     assert_exact_cover("u.py", text)
 
 

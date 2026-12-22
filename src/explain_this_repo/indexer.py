@@ -12,7 +12,7 @@ from pathlib import Path
 
 from .chunker import Chunk, ParsedFile, chunk_file, window_chunks
 from .config import INDEX_VERSION, FetchLimits, cache_dir
-from .embed import DEFAULT_MODEL, Embedder, embedding_text, load_embedder
+from .embed import DEFAULT_MODEL, MAX_EMBED_CHUNKS, Embedder, embedding_text, load_embedder
 from .fetch import FetchError, RepoRef, Snapshot, fetch, resolve_commit, split_lines
 from .graph import build_edges
 from .languages import language_of, role_of
@@ -47,6 +47,9 @@ def build_index(
     chunks: list[Chunk] = [c for f in snapshot.files for c in parsed[f.path].chunks]
     if len(chunks) > limits.max_chunks:
         raise FetchError(f"The repo has {len(chunks):,} code chunks; the limit is {limits.max_chunks:,}.")
+    if len(chunks) > MAX_EMBED_CHUNKS:
+        log.info("%d chunks: too many to embed quickly, using keyword search only", len(chunks))
+        embedder = None
     lap("chunk_s")
     edges = build_edges(parsed, {f.path: f.text for f in snapshot.files})
     lap("graph_s")

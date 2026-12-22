@@ -1,0 +1,6738 @@
+{
+ "summary": [
+  {
+   "setup": "BM25, line windows (baseline)",
+   "chunking": "lines",
+   "embedding": "minishlab/potion-retrieval-32M",
+   "strategy": "keyword",
+   "all": {
+    "recall@5": 0.463,
+    "recall@10": 0.537,
+    "file_recall@5": 0.657,
+    "mrr@10": 0.231,
+    "n": 54
+   },
+   "dev": {
+    "recall@5": 0.278,
+    "recall@10": 0.278,
+    "file_recall@5": 0.417,
+    "mrr@10": 0.169,
+    "n": 18
+   },
+   "dev/flask": {
+    "recall@5": 0.167,
+    "recall@10": 0.167,
+    "file_recall@5": 0.167,
+    "mrr@10": 0.083,
+    "n": 6
+   },
+   "dev/gin": {
+    "recall@5": 0.333,
+    "recall@10": 0.333,
+    "file_recall@5": 0.75,
+    "mrr@10": 0.2,
+    "n": 6
+   },
+   "dev/hono": {
+    "recall@5": 0.333,
+    "recall@10": 0.333,
+    "file_recall@5": 0.333,
+    "mrr@10": 0.222,
+    "n": 6
+   },
+   "test": {
+    "recall@5": 0.556,
+    "recall@10": 0.667,
+    "file_recall@5": 0.778,
+    "mrr@10": 0.263,
+    "n": 36
+   },
+   "test/flask": {
+    "recall@5": 0.792,
+    "recall@10": 0.792,
+    "file_recall@5": 0.917,
+    "mrr@10": 0.361,
+    "n": 12
+   },
+   "test/gin": {
+    "recall@5": 0.458,
+    "recall@10": 0.708,
+    "file_recall@5": 0.833,
+    "mrr@10": 0.222,
+    "n": 12
+   },
+   "test/hono": {
+    "recall@5": 0.417,
+    "recall@10": 0.5,
+    "file_recall@5": 0.583,
+    "mrr@10": 0.204,
+    "n": 12
+   },
+   "median_ms": 1.2
+  },
+  {
+   "setup": "BM25, code-aware chunks",
+   "chunking": "code",
+   "embedding": "minishlab/potion-retrieval-32M",
+   "strategy": "keyword",
+   "all": {
+    "recall@5": 0.426,
+    "recall@10": 0.593,
+    "file_recall@5": 0.676,
+    "mrr@10": 0.295,
+    "n": 54
+   },
+   "dev": {
+    "recall@5": 0.139,
+    "recall@10": 0.278,
+    "file_recall@5": 0.472,
+    "mrr@10": 0.15,
+    "n": 18
+   },
+   "dev/flask": {
+    "recall@5": 0.167,
+    "recall@10": 0.167,
+    "file_recall@5": 0.333,
+    "mrr@10": 0.167,
+    "n": 6
+   },
+   "dev/gin": {
+    "recall@5": 0.25,
+    "recall@10": 0.333,
+    "file_recall@5": 0.75,
+    "mrr@10": 0.239,
+    "n": 6
+   },
+   "dev/hono": {
+    "recall@5": 0.0,
+    "recall@10": 0.333,
+    "file_recall@5": 0.333,
+    "mrr@10": 0.044,
+    "n": 6
+   },
+   "test": {
+    "recall@5": 0.569,
+    "recall@10": 0.75,
+    "file_recall@5": 0.778,
+    "mrr@10": 0.367,
+    "n": 36
+   },
+   "test/flask": {
+    "recall@5": 0.792,
+    "recall@10": 0.917,
+    "file_recall@5": 0.917,
+    "mrr@10": 0.551,
+    "n": 12
+   },
+   "test/gin": {
+    "recall@5": 0.458,
+    "recall@10": 0.75,
+    "file_recall@5": 0.75,
+    "mrr@10": 0.252,
+    "n": 12
+   },
+   "test/hono": {
+    "recall@5": 0.458,
+    "recall@10": 0.583,
+    "file_recall@5": 0.667,
+    "mrr@10": 0.298,
+    "n": 12
+   },
+   "median_ms": 1.3
+  },
+  {
+   "setup": "Vector, static model",
+   "chunking": "code",
+   "embedding": "minishlab/potion-retrieval-32M",
+   "strategy": "vector",
+   "all": {
+    "recall@5": 0.204,
+    "recall@10": 0.315,
+    "file_recall@5": 0.565,
+    "mrr@10": 0.125,
+    "n": 54
+   },
+   "dev": {
+    "recall@5": 0.056,
+    "recall@10": 0.139,
+    "file_recall@5": 0.583,
+    "mrr@10": 0.038,
+    "n": 18
+   },
+   "dev/flask": {
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.833,
+    "mrr@10": 0.0,
+    "n": 6
+   },
+   "dev/gin": {
+    "recall@5": 0.0,
+    "recall@10": 0.167,
+    "file_recall@5": 0.583,
+    "mrr@10": 0.042,
+    "n": 6
+   },
+   "dev/hono": {
+    "recall@5": 0.167,
+    "recall@10": 0.25,
+    "file_recall@5": 0.333,
+    "mrr@10": 0.072,
+    "n": 6
+   },
+   "test": {
+    "recall@5": 0.278,
+    "recall@10": 0.403,
+    "file_recall@5": 0.556,
+    "mrr@10": 0.169,
+    "n": 36
+   },
+   "test/flask": {
+    "recall@5": 0.542,
+    "recall@10": 0.667,
+    "file_recall@5": 0.667,
+    "mrr@10": 0.333,
+    "n": 12
+   },
+   "test/gin": {
+    "recall@5": 0.208,
+    "recall@10": 0.458,
+    "file_recall@5": 0.583,
+    "mrr@10": 0.152,
+    "n": 12
+   },
+   "test/hono": {
+    "recall@5": 0.083,
+    "recall@10": 0.083,
+    "file_recall@5": 0.417,
+    "mrr@10": 0.021,
+    "n": 12
+   },
+   "median_ms": 0.4
+  },
+  {
+   "setup": "BM25 + structure, line windows",
+   "chunking": "lines",
+   "embedding": "minishlab/potion-retrieval-32M",
+   "strategy": "keyword+structure",
+   "all": {
+    "recall@5": 0.611,
+    "recall@10": 0.787,
+    "file_recall@5": 0.824,
+    "mrr@10": 0.421,
+    "n": 54
+   },
+   "dev": {
+    "recall@5": 0.361,
+    "recall@10": 0.583,
+    "file_recall@5": 0.694,
+    "mrr@10": 0.256,
+    "n": 18
+   },
+   "dev/flask": {
+    "recall@5": 0.417,
+    "recall@10": 0.75,
+    "file_recall@5": 0.833,
+    "mrr@10": 0.285,
+    "n": 6
+   },
+   "dev/gin": {
+    "recall@5": 0.333,
+    "recall@10": 0.5,
+    "file_recall@5": 0.75,
+    "mrr@10": 0.243,
+    "n": 6
+   },
+   "dev/hono": {
+    "recall@5": 0.333,
+    "recall@10": 0.5,
+    "file_recall@5": 0.5,
+    "mrr@10": 0.239,
+    "n": 6
+   },
+   "test": {
+    "recall@5": 0.736,
+    "recall@10": 0.889,
+    "file_recall@5": 0.889,
+    "mrr@10": 0.504,
+    "n": 36
+   },
+   "test/flask": {
+    "recall@5": 0.833,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.616,
+    "n": 12
+   },
+   "test/gin": {
+    "recall@5": 0.625,
+    "recall@10": 0.917,
+    "file_recall@5": 0.833,
+    "mrr@10": 0.536,
+    "n": 12
+   },
+   "test/hono": {
+    "recall@5": 0.75,
+    "recall@10": 0.75,
+    "file_recall@5": 0.833,
+    "mrr@10": 0.361,
+    "n": 12
+   },
+   "median_ms": 1.5
+  },
+  {
+   "setup": "BM25 + structure",
+   "chunking": "code",
+   "embedding": "minishlab/potion-retrieval-32M",
+   "strategy": "keyword+structure",
+   "all": {
+    "recall@5": 0.611,
+    "recall@10": 0.759,
+    "file_recall@5": 0.787,
+    "mrr@10": 0.469,
+    "n": 54
+   },
+   "dev": {
+    "recall@5": 0.278,
+    "recall@10": 0.5,
+    "file_recall@5": 0.639,
+    "mrr@10": 0.222,
+    "n": 18
+   },
+   "dev/flask": {
+    "recall@5": 0.333,
+    "recall@10": 0.333,
+    "file_recall@5": 0.833,
+    "mrr@10": 0.2,
+    "n": 6
+   },
+   "dev/gin": {
+    "recall@5": 0.5,
+    "recall@10": 0.5,
+    "file_recall@5": 0.75,
+    "mrr@10": 0.375,
+    "n": 6
+   },
+   "dev/hono": {
+    "recall@5": 0.0,
+    "recall@10": 0.667,
+    "file_recall@5": 0.333,
+    "mrr@10": 0.091,
+    "n": 6
+   },
+   "test": {
+    "recall@5": 0.778,
+    "recall@10": 0.889,
+    "file_recall@5": 0.861,
+    "mrr@10": 0.593,
+    "n": 36
+   },
+   "test/flask": {
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.774,
+    "n": 12
+   },
+   "test/gin": {
+    "recall@5": 0.708,
+    "recall@10": 0.917,
+    "file_recall@5": 0.833,
+    "mrr@10": 0.603,
+    "n": 12
+   },
+   "test/hono": {
+    "recall@5": 0.625,
+    "recall@10": 0.75,
+    "file_recall@5": 0.75,
+    "mrr@10": 0.403,
+    "n": 12
+   },
+   "median_ms": 1.2
+  },
+  {
+   "setup": "Hybrid + structure, static model",
+   "chunking": "code",
+   "embedding": "minishlab/potion-retrieval-32M",
+   "strategy": "hybrid+structure",
+   "all": {
+    "recall@5": 0.583,
+    "recall@10": 0.694,
+    "file_recall@5": 0.843,
+    "mrr@10": 0.446,
+    "n": 54
+   },
+   "dev": {
+    "recall@5": 0.417,
+    "recall@10": 0.528,
+    "file_recall@5": 0.806,
+    "mrr@10": 0.26,
+    "n": 18
+   },
+   "dev/flask": {
+    "recall@5": 0.25,
+    "recall@10": 0.417,
+    "file_recall@5": 0.833,
+    "mrr@10": 0.246,
+    "n": 6
+   },
+   "dev/gin": {
+    "recall@5": 0.25,
+    "recall@10": 0.417,
+    "file_recall@5": 0.75,
+    "mrr@10": 0.167,
+    "n": 6
+   },
+   "dev/hono": {
+    "recall@5": 0.75,
+    "recall@10": 0.75,
+    "file_recall@5": 0.833,
+    "mrr@10": 0.367,
+    "n": 6
+   },
+   "test": {
+    "recall@5": 0.667,
+    "recall@10": 0.778,
+    "file_recall@5": 0.861,
+    "mrr@10": 0.539,
+    "n": 36
+   },
+   "test/flask": {
+    "recall@5": 0.917,
+    "recall@10": 1.0,
+    "file_recall@5": 0.917,
+    "mrr@10": 0.778,
+    "n": 12
+   },
+   "test/gin": {
+    "recall@5": 0.708,
+    "recall@10": 0.917,
+    "file_recall@5": 0.917,
+    "mrr@10": 0.573,
+    "n": 12
+   },
+   "test/hono": {
+    "recall@5": 0.375,
+    "recall@10": 0.417,
+    "file_recall@5": 0.75,
+    "mrr@10": 0.267,
+    "n": 12
+   },
+   "median_ms": 2.3
+  },
+  {
+   "setup": "Vector, bge-small",
+   "chunking": "code",
+   "embedding": "BAAI/bge-small-en-v1.5",
+   "strategy": "vector",
+   "all": {
+    "recall@5": 0.435,
+    "recall@10": 0.602,
+    "file_recall@5": 0.685,
+    "mrr@10": 0.3,
+    "n": 54
+   },
+   "dev": {
+    "recall@5": 0.139,
+    "recall@10": 0.333,
+    "file_recall@5": 0.5,
+    "mrr@10": 0.168,
+    "n": 18
+   },
+   "dev/flask": {
+    "recall@5": 0.25,
+    "recall@10": 0.25,
+    "file_recall@5": 0.833,
+    "mrr@10": 0.2,
+    "n": 6
+   },
+   "dev/gin": {
+    "recall@5": 0.167,
+    "recall@10": 0.417,
+    "file_recall@5": 0.5,
+    "mrr@10": 0.269,
+    "n": 6
+   },
+   "dev/hono": {
+    "recall@5": 0.0,
+    "recall@10": 0.333,
+    "file_recall@5": 0.167,
+    "mrr@10": 0.035,
+    "n": 6
+   },
+   "test": {
+    "recall@5": 0.583,
+    "recall@10": 0.736,
+    "file_recall@5": 0.778,
+    "mrr@10": 0.366,
+    "n": 36
+   },
+   "test/flask": {
+    "recall@5": 0.917,
+    "recall@10": 1.0,
+    "file_recall@5": 0.917,
+    "mrr@10": 0.565,
+    "n": 12
+   },
+   "test/gin": {
+    "recall@5": 0.417,
+    "recall@10": 0.708,
+    "file_recall@5": 0.583,
+    "mrr@10": 0.361,
+    "n": 12
+   },
+   "test/hono": {
+    "recall@5": 0.417,
+    "recall@10": 0.5,
+    "file_recall@5": 0.833,
+    "mrr@10": 0.172,
+    "n": 12
+   },
+   "median_ms": 11.0
+  },
+  {
+   "setup": "Hybrid (RRF), bge-small",
+   "chunking": "code",
+   "embedding": "BAAI/bge-small-en-v1.5",
+   "strategy": "hybrid",
+   "all": {
+    "recall@5": 0.491,
+    "recall@10": 0.704,
+    "file_recall@5": 0.722,
+    "mrr@10": 0.353,
+    "n": 54
+   },
+   "dev": {
+    "recall@5": 0.222,
+    "recall@10": 0.389,
+    "file_recall@5": 0.611,
+    "mrr@10": 0.171,
+    "n": 18
+   },
+   "dev/flask": {
+    "recall@5": 0.167,
+    "recall@10": 0.333,
+    "file_recall@5": 0.833,
+    "mrr@10": 0.062,
+    "n": 6
+   },
+   "dev/gin": {
+    "recall@5": 0.167,
+    "recall@10": 0.5,
+    "file_recall@5": 0.667,
+    "mrr@10": 0.243,
+    "n": 6
+   },
+   "dev/hono": {
+    "recall@5": 0.333,
+    "recall@10": 0.333,
+    "file_recall@5": 0.333,
+    "mrr@10": 0.208,
+    "n": 6
+   },
+   "test": {
+    "recall@5": 0.625,
+    "recall@10": 0.861,
+    "file_recall@5": 0.778,
+    "mrr@10": 0.444,
+    "n": 36
+   },
+   "test/flask": {
+    "recall@5": 0.917,
+    "recall@10": 1.0,
+    "file_recall@5": 0.917,
+    "mrr@10": 0.64,
+    "n": 12
+   },
+   "test/gin": {
+    "recall@5": 0.625,
+    "recall@10": 0.917,
+    "file_recall@5": 0.667,
+    "mrr@10": 0.481,
+    "n": 12
+   },
+   "test/hono": {
+    "recall@5": 0.333,
+    "recall@10": 0.667,
+    "file_recall@5": 0.75,
+    "mrr@10": 0.211,
+    "n": 12
+   },
+   "median_ms": 16.1
+  },
+  {
+   "setup": "Hybrid + structure, bge-small, line windows",
+   "chunking": "lines",
+   "embedding": "BAAI/bge-small-en-v1.5",
+   "strategy": "hybrid+structure",
+   "all": {
+    "recall@5": 0.759,
+    "recall@10": 0.843,
+    "file_recall@5": 0.917,
+    "mrr@10": 0.513,
+    "n": 54
+   },
+   "dev": {
+    "recall@5": 0.5,
+    "recall@10": 0.583,
+    "file_recall@5": 0.806,
+    "mrr@10": 0.32,
+    "n": 18
+   },
+   "dev/flask": {
+    "recall@5": 0.583,
+    "recall@10": 0.583,
+    "file_recall@5": 0.833,
+    "mrr@10": 0.347,
+    "n": 6
+   },
+   "dev/gin": {
+    "recall@5": 0.583,
+    "recall@10": 0.75,
+    "file_recall@5": 0.917,
+    "mrr@10": 0.385,
+    "n": 6
+   },
+   "dev/hono": {
+    "recall@5": 0.333,
+    "recall@10": 0.417,
+    "file_recall@5": 0.667,
+    "mrr@10": 0.228,
+    "n": 6
+   },
+   "test": {
+    "recall@5": 0.889,
+    "recall@10": 0.972,
+    "file_recall@5": 0.972,
+    "mrr@10": 0.609,
+    "n": 36
+   },
+   "test/flask": {
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.764,
+    "n": 12
+   },
+   "test/gin": {
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.639,
+    "n": 12
+   },
+   "test/hono": {
+    "recall@5": 0.667,
+    "recall@10": 0.917,
+    "file_recall@5": 0.917,
+    "mrr@10": 0.425,
+    "n": 12
+   },
+   "median_ms": 10.6
+  },
+  {
+   "setup": "**Hybrid + structure, bge-small (default)**",
+   "chunking": "code",
+   "embedding": "BAAI/bge-small-en-v1.5",
+   "strategy": "hybrid+structure",
+   "all": {
+    "recall@5": 0.731,
+    "recall@10": 0.806,
+    "file_recall@5": 0.861,
+    "mrr@10": 0.528,
+    "n": 54
+   },
+   "dev": {
+    "recall@5": 0.528,
+    "recall@10": 0.639,
+    "file_recall@5": 0.806,
+    "mrr@10": 0.272,
+    "n": 18
+   },
+   "dev/flask": {
+    "recall@5": 0.417,
+    "recall@10": 0.417,
+    "file_recall@5": 0.833,
+    "mrr@10": 0.15,
+    "n": 6
+   },
+   "dev/gin": {
+    "recall@5": 0.667,
+    "recall@10": 0.667,
+    "file_recall@5": 0.917,
+    "mrr@10": 0.361,
+    "n": 6
+   },
+   "dev/hono": {
+    "recall@5": 0.5,
+    "recall@10": 0.833,
+    "file_recall@5": 0.667,
+    "mrr@10": 0.304,
+    "n": 6
+   },
+   "test": {
+    "recall@5": 0.833,
+    "recall@10": 0.889,
+    "file_recall@5": 0.889,
+    "mrr@10": 0.657,
+    "n": 36
+   },
+   "test/flask": {
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.875,
+    "n": 12
+   },
+   "test/gin": {
+    "recall@5": 0.917,
+    "recall@10": 0.917,
+    "file_recall@5": 0.917,
+    "mrr@10": 0.736,
+    "n": 12
+   },
+   "test/hono": {
+    "recall@5": 0.583,
+    "recall@10": 0.75,
+    "file_recall@5": 0.75,
+    "mrr@10": 0.359,
+    "n": 12
+   },
+   "median_ms": 15.3
+  },
+  {
+   "setup": "Hybrid + structure + re-rank, bge-small",
+   "chunking": "code",
+   "embedding": "BAAI/bge-small-en-v1.5",
+   "strategy": "hybrid+structure+rerank",
+   "all": {
+    "recall@5": 0.528,
+    "recall@10": 0.741,
+    "file_recall@5": 0.769,
+    "mrr@10": 0.341,
+    "n": 54
+   },
+   "dev": {
+    "recall@5": 0.361,
+    "recall@10": 0.611,
+    "file_recall@5": 0.806,
+    "mrr@10": 0.203,
+    "n": 18
+   },
+   "dev/flask": {
+    "recall@5": 0.0,
+    "recall@10": 0.417,
+    "file_recall@5": 0.833,
+    "mrr@10": 0.058,
+    "n": 6
+   },
+   "dev/gin": {
+    "recall@5": 0.417,
+    "recall@10": 0.583,
+    "file_recall@5": 0.917,
+    "mrr@10": 0.308,
+    "n": 6
+   },
+   "dev/hono": {
+    "recall@5": 0.667,
+    "recall@10": 0.833,
+    "file_recall@5": 0.667,
+    "mrr@10": 0.243,
+    "n": 6
+   },
+   "test": {
+    "recall@5": 0.611,
+    "recall@10": 0.806,
+    "file_recall@5": 0.75,
+    "mrr@10": 0.41,
+    "n": 36
+   },
+   "test/flask": {
+    "recall@5": 0.75,
+    "recall@10": 1.0,
+    "file_recall@5": 0.833,
+    "mrr@10": 0.561,
+    "n": 12
+   },
+   "test/gin": {
+    "recall@5": 0.583,
+    "recall@10": 0.75,
+    "file_recall@5": 0.75,
+    "mrr@10": 0.381,
+    "n": 12
+   },
+   "test/hono": {
+    "recall@5": 0.5,
+    "recall@10": 0.667,
+    "file_recall@5": 0.667,
+    "mrr@10": 0.286,
+    "n": 12
+   },
+   "median_ms": 478.7
+  }
+ ],
+ "rows": {
+  "BM25, line windows (baseline)": [
+   {
+    "id": "flask-01",
+    "repo": "flask",
+    "split": "dev",
+    "ms": 1.9896250450983644,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.5
+   },
+   {
+    "id": "flask-02",
+    "repo": "flask",
+    "split": "dev",
+    "ms": 2.239542023744434,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "flask-03",
+    "repo": "flask",
+    "split": "dev",
+    "ms": 1.064250012859702,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "flask-04",
+    "repo": "flask",
+    "split": "dev",
+    "ms": 1.074708008673042,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "flask-05",
+    "repo": "flask",
+    "split": "dev",
+    "ms": 0.8287919918075204,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "flask-06",
+    "repo": "flask",
+    "split": "dev",
+    "ms": 1.654583029448986,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "flask-07",
+    "repo": "flask",
+    "split": "test",
+    "ms": 1.311750034801662,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.3333333333333333
+   },
+   {
+    "id": "flask-08",
+    "repo": "flask",
+    "split": "test",
+    "ms": 1.5802080160938203,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.25
+   },
+   {
+    "id": "flask-09",
+    "repo": "flask",
+    "split": "test",
+    "ms": 1.3162500108592212,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "flask-10",
+    "repo": "flask",
+    "split": "test",
+    "ms": 1.8089169752784073,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.25
+   },
+   {
+    "id": "flask-11",
+    "repo": "flask",
+    "split": "test",
+    "ms": 0.9190000128000975,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.25
+   },
+   {
+    "id": "flask-12",
+    "repo": "flask",
+    "split": "test",
+    "ms": 1.4057910302653909,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "flask-13",
+    "repo": "flask",
+    "split": "test",
+    "ms": 0.6240420043468475,
+    "recall@5": 0.5,
+    "recall@10": 0.5,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.25
+   },
+   {
+    "id": "flask-14",
+    "repo": "flask",
+    "split": "test",
+    "ms": 1.0238329996354878,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "flask-15",
+    "repo": "flask",
+    "split": "test",
+    "ms": 1.0127080022357404,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.3333333333333333
+   },
+   {
+    "id": "flask-16",
+    "repo": "flask",
+    "split": "test",
+    "ms": 1.3297090190462768,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.3333333333333333
+   },
+   {
+    "id": "flask-17",
+    "repo": "flask",
+    "split": "test",
+    "ms": 1.0753330425359309,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "flask-18",
+    "repo": "flask",
+    "split": "test",
+    "ms": 1.0712500079534948,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.3333333333333333
+   },
+   {
+    "id": "gin-01",
+    "repo": "gin",
+    "split": "dev",
+    "ms": 1.5812499914318323,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "gin-02",
+    "repo": "gin",
+    "split": "dev",
+    "ms": 0.5879999953322113,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "gin-03",
+    "repo": "gin",
+    "split": "dev",
+    "ms": 0.5419999943114817,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.2
+   },
+   {
+    "id": "gin-04",
+    "repo": "gin",
+    "split": "dev",
+    "ms": 0.5047090235166252,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "gin-05",
+    "repo": "gin",
+    "split": "dev",
+    "ms": 0.6432920345105231,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "gin-06",
+    "repo": "gin",
+    "split": "dev",
+    "ms": 0.5603339523077011,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.5,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "gin-07",
+    "repo": "gin",
+    "split": "test",
+    "ms": 1.2385420268401504,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "gin-08",
+    "repo": "gin",
+    "split": "test",
+    "ms": 0.8009580196812749,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.2
+   },
+   {
+    "id": "gin-09",
+    "repo": "gin",
+    "split": "test",
+    "ms": 0.8566250326111913,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "gin-10",
+    "repo": "gin",
+    "split": "test",
+    "ms": 1.0284579475410283,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "gin-11",
+    "repo": "gin",
+    "split": "test",
+    "ms": 0.4409169778227806,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.2
+   },
+   {
+    "id": "gin-12",
+    "repo": "gin",
+    "split": "test",
+    "ms": 1.0307080228812993,
+    "recall@5": 0.5,
+    "recall@10": 0.5,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.25
+   },
+   {
+    "id": "gin-13",
+    "repo": "gin",
+    "split": "test",
+    "ms": 0.6864169845357537,
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.1
+   },
+   {
+    "id": "gin-14",
+    "repo": "gin",
+    "split": "test",
+    "ms": 1.1297920136712492,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.25
+   },
+   {
+    "id": "gin-15",
+    "repo": "gin",
+    "split": "test",
+    "ms": 0.7722909795120358,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "gin-16",
+    "repo": "gin",
+    "split": "test",
+    "ms": 0.4944169777445495,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.3333333333333333
+   },
+   {
+    "id": "gin-17",
+    "repo": "gin",
+    "split": "test",
+    "ms": 0.5394999752752483,
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.16666666666666666
+   },
+   {
+    "id": "gin-18",
+    "repo": "gin",
+    "split": "test",
+    "ms": 0.6975840078666806,
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.16666666666666666
+   },
+   {
+    "id": "hono-01",
+    "repo": "hono",
+    "split": "dev",
+    "ms": 5.1180419977754354,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "hono-02",
+    "repo": "hono",
+    "split": "dev",
+    "ms": 4.9464579788036644,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-03",
+    "repo": "hono",
+    "split": "dev",
+    "ms": 1.4953340287320316,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.3333333333333333
+   },
+   {
+    "id": "hono-04",
+    "repo": "hono",
+    "split": "dev",
+    "ms": 2.8670409810729325,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-05",
+    "repo": "hono",
+    "split": "dev",
+    "ms": 5.904125049710274,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-06",
+    "repo": "hono",
+    "split": "dev",
+    "ms": 3.357416018843651,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-07",
+    "repo": "hono",
+    "split": "test",
+    "ms": 1.021832984406501,
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.16666666666666666
+   },
+   {
+    "id": "hono-08",
+    "repo": "hono",
+    "split": "test",
+    "ms": 1.1240000021643937,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.5
+   },
+   {
+    "id": "hono-09",
+    "repo": "hono",
+    "split": "test",
+    "ms": 3.18079098360613,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "hono-10",
+    "repo": "hono",
+    "split": "test",
+    "ms": 1.8506249762140214,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-11",
+    "repo": "hono",
+    "split": "test",
+    "ms": 3.7689170567318797,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.3333333333333333
+   },
+   {
+    "id": "hono-12",
+    "repo": "hono",
+    "split": "test",
+    "ms": 1.4679169980809093,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-13",
+    "repo": "hono",
+    "split": "test",
+    "ms": 1.4270000392571092,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-14",
+    "repo": "hono",
+    "split": "test",
+    "ms": 1.9410419627092779,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.2
+   },
+   {
+    "id": "hono-15",
+    "repo": "hono",
+    "split": "test",
+    "ms": 7.343958015553653,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-16",
+    "repo": "hono",
+    "split": "test",
+    "ms": 7.707832963205874,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-17",
+    "repo": "hono",
+    "split": "test",
+    "ms": 2.2992920130491257,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.25
+   },
+   {
+    "id": "hono-18",
+    "repo": "hono",
+    "split": "test",
+    "ms": 2.144165977369994,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   }
+  ],
+  "BM25, code-aware chunks": [
+   {
+    "id": "flask-01",
+    "repo": "flask",
+    "split": "dev",
+    "ms": 1.452583004720509,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "flask-02",
+    "repo": "flask",
+    "split": "dev",
+    "ms": 2.636499993968755,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "flask-03",
+    "repo": "flask",
+    "split": "dev",
+    "ms": 1.8399579566903412,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "flask-04",
+    "repo": "flask",
+    "split": "dev",
+    "ms": 0.9479589643888175,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "flask-05",
+    "repo": "flask",
+    "split": "dev",
+    "ms": 1.1132080107927322,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "flask-06",
+    "repo": "flask",
+    "split": "dev",
+    "ms": 1.6882499912753701,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "flask-07",
+    "repo": "flask",
+    "split": "test",
+    "ms": 1.0283750016242266,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.5
+   },
+   {
+    "id": "flask-08",
+    "repo": "flask",
+    "split": "test",
+    "ms": 1.05254101799801,
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.1111111111111111
+   },
+   {
+    "id": "flask-09",
+    "repo": "flask",
+    "split": "test",
+    "ms": 1.035833964124322,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "flask-10",
+    "repo": "flask",
+    "split": "test",
+    "ms": 1.2644999660551548,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "flask-11",
+    "repo": "flask",
+    "split": "test",
+    "ms": 0.9851249633356929,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "flask-12",
+    "repo": "flask",
+    "split": "test",
+    "ms": 1.009416999295354,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "flask-13",
+    "repo": "flask",
+    "split": "test",
+    "ms": 0.4456659662537277,
+    "recall@5": 0.5,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.5
+   },
+   {
+    "id": "flask-14",
+    "repo": "flask",
+    "split": "test",
+    "ms": 1.0202080011367798,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "flask-15",
+    "repo": "flask",
+    "split": "test",
+    "ms": 0.7847080123610795,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.25
+   },
+   {
+    "id": "flask-16",
+    "repo": "flask",
+    "split": "test",
+    "ms": 0.8505419827997684,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.25
+   },
+   {
+    "id": "flask-17",
+    "repo": "flask",
+    "split": "test",
+    "ms": 1.0234169894829392,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.5
+   },
+   {
+    "id": "flask-18",
+    "repo": "flask",
+    "split": "test",
+    "ms": 0.8249160018749535,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.5
+   },
+   {
+    "id": "gin-01",
+    "repo": "gin",
+    "split": "dev",
+    "ms": 2.13274999987334,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "gin-02",
+    "repo": "gin",
+    "split": "dev",
+    "ms": 1.0551660088822246,
+    "recall@5": 0.5,
+    "recall@10": 0.5,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "gin-03",
+    "repo": "gin",
+    "split": "dev",
+    "ms": 0.6792499916628003,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.3333333333333333
+   },
+   {
+    "id": "gin-04",
+    "repo": "gin",
+    "split": "dev",
+    "ms": 1.2753749615512788,
+    "recall@5": 0.0,
+    "recall@10": 0.5,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.1
+   },
+   {
+    "id": "gin-05",
+    "repo": "gin",
+    "split": "dev",
+    "ms": 1.094500010367483,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "gin-06",
+    "repo": "gin",
+    "split": "dev",
+    "ms": 0.6585410446859896,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.5,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "gin-07",
+    "repo": "gin",
+    "split": "test",
+    "ms": 1.2823749566450715,
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.125
+   },
+   {
+    "id": "gin-08",
+    "repo": "gin",
+    "split": "test",
+    "ms": 1.0422499617561698,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.3333333333333333
+   },
+   {
+    "id": "gin-09",
+    "repo": "gin",
+    "split": "test",
+    "ms": 0.9919159929268062,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "gin-10",
+    "repo": "gin",
+    "split": "test",
+    "ms": 1.7382499645464122,
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.16666666666666666
+   },
+   {
+    "id": "gin-11",
+    "repo": "gin",
+    "split": "test",
+    "ms": 0.48141699517145753,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.3333333333333333
+   },
+   {
+    "id": "gin-12",
+    "repo": "gin",
+    "split": "test",
+    "ms": 0.3281250246800482,
+    "recall@5": 0.5,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.25
+   },
+   {
+    "id": "gin-13",
+    "repo": "gin",
+    "split": "test",
+    "ms": 0.31049997778609395,
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.1111111111111111
+   },
+   {
+    "id": "gin-14",
+    "repo": "gin",
+    "split": "test",
+    "ms": 1.5609160182066262,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "gin-15",
+    "repo": "gin",
+    "split": "test",
+    "ms": 0.9275000193156302,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "gin-16",
+    "repo": "gin",
+    "split": "test",
+    "ms": 1.8152919947169721,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.5
+   },
+   {
+    "id": "gin-17",
+    "repo": "gin",
+    "split": "test",
+    "ms": 0.7714160019531846,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.2
+   },
+   {
+    "id": "gin-18",
+    "repo": "gin",
+    "split": "test",
+    "ms": 1.7429160070605576,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-01",
+    "repo": "hono",
+    "split": "dev",
+    "ms": 4.4491669978015125,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-02",
+    "repo": "hono",
+    "split": "dev",
+    "ms": 3.5524580162018538,
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.1
+   },
+   {
+    "id": "hono-03",
+    "repo": "hono",
+    "split": "dev",
+    "ms": 1.250542001798749,
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.16666666666666666
+   },
+   {
+    "id": "hono-04",
+    "repo": "hono",
+    "split": "dev",
+    "ms": 1.5583749627694488,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-05",
+    "repo": "hono",
+    "split": "dev",
+    "ms": 1.4648750075139105,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-06",
+    "repo": "hono",
+    "split": "dev",
+    "ms": 8.278332999907434,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-07",
+    "repo": "hono",
+    "split": "test",
+    "ms": 1.2352499761618674,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.2
+   },
+   {
+    "id": "hono-08",
+    "repo": "hono",
+    "split": "test",
+    "ms": 1.1817500344477594,
+    "recall@5": 0.5,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.5
+   },
+   {
+    "id": "hono-09",
+    "repo": "hono",
+    "split": "test",
+    "ms": 1.3064169907011092,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.5
+   },
+   {
+    "id": "hono-10",
+    "repo": "hono",
+    "split": "test",
+    "ms": 1.6678330139257014,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-11",
+    "repo": "hono",
+    "split": "test",
+    "ms": 3.198249964043498,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "hono-12",
+    "repo": "hono",
+    "split": "test",
+    "ms": 1.710957963950932,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-13",
+    "repo": "hono",
+    "split": "test",
+    "ms": 1.8684579990804195,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-14",
+    "repo": "hono",
+    "split": "test",
+    "ms": 1.3173330225981772,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.25
+   },
+   {
+    "id": "hono-15",
+    "repo": "hono",
+    "split": "test",
+    "ms": 2.1717920317314565,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-16",
+    "repo": "hono",
+    "split": "test",
+    "ms": 1.9243750139139593,
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.125
+   },
+   {
+    "id": "hono-17",
+    "repo": "hono",
+    "split": "test",
+    "ms": 1.1796250473707914,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-18",
+    "repo": "hono",
+    "split": "test",
+    "ms": 6.006124953273684,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   }
+  ],
+  "Vector, static model": [
+   {
+    "id": "flask-01",
+    "repo": "flask",
+    "split": "dev",
+    "ms": 0.6219579954631627,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "flask-02",
+    "repo": "flask",
+    "split": "dev",
+    "ms": 0.4097920027561486,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "flask-03",
+    "repo": "flask",
+    "split": "dev",
+    "ms": 0.3426669863983989,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "flask-04",
+    "repo": "flask",
+    "split": "dev",
+    "ms": 0.3588749677874148,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "flask-05",
+    "repo": "flask",
+    "split": "dev",
+    "ms": 0.32195798121392727,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "flask-06",
+    "repo": "flask",
+    "split": "dev",
+    "ms": 0.338749960064888,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "flask-07",
+    "repo": "flask",
+    "split": "test",
+    "ms": 0.3287079744040966,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.3333333333333333
+   },
+   {
+    "id": "flask-08",
+    "repo": "flask",
+    "split": "test",
+    "ms": 0.34850003430619836,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "flask-09",
+    "repo": "flask",
+    "split": "test",
+    "ms": 0.33308303682133555,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "flask-10",
+    "repo": "flask",
+    "split": "test",
+    "ms": 0.30795898055657744,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "flask-11",
+    "repo": "flask",
+    "split": "test",
+    "ms": 0.3120829933322966,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "flask-12",
+    "repo": "flask",
+    "split": "test",
+    "ms": 0.3131250268779695,
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.125
+   },
+   {
+    "id": "flask-13",
+    "repo": "flask",
+    "split": "test",
+    "ms": 0.29620801797136664,
+    "recall@5": 0.5,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "flask-14",
+    "repo": "flask",
+    "split": "test",
+    "ms": 0.3107910160906613,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.5
+   },
+   {
+    "id": "flask-15",
+    "repo": "flask",
+    "split": "test",
+    "ms": 0.3041669842787087,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.3333333333333333
+   },
+   {
+    "id": "flask-16",
+    "repo": "flask",
+    "split": "test",
+    "ms": 0.3048329963348806,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.5
+   },
+   {
+    "id": "flask-17",
+    "repo": "flask",
+    "split": "test",
+    "ms": 0.29808300314471126,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.2
+   },
+   {
+    "id": "flask-18",
+    "repo": "flask",
+    "split": "test",
+    "ms": 0.2984580351039767,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "gin-01",
+    "repo": "gin",
+    "split": "dev",
+    "ms": 1.7444579862058163,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "gin-02",
+    "repo": "gin",
+    "split": "dev",
+    "ms": 0.7533329771831632,
+    "recall@5": 0.0,
+    "recall@10": 0.5,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.14285714285714285
+   },
+   {
+    "id": "gin-03",
+    "repo": "gin",
+    "split": "dev",
+    "ms": 0.8878749795258045,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "gin-04",
+    "repo": "gin",
+    "split": "dev",
+    "ms": 0.6074999691918492,
+    "recall@5": 0.0,
+    "recall@10": 0.5,
+    "file_recall@5": 0.5,
+    "mrr@10": 0.1111111111111111
+   },
+   {
+    "id": "gin-05",
+    "repo": "gin",
+    "split": "dev",
+    "ms": 0.5879999953322113,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "gin-06",
+    "repo": "gin",
+    "split": "dev",
+    "ms": 0.5117090186104178,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "gin-07",
+    "repo": "gin",
+    "split": "test",
+    "ms": 0.4182500415481627,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "gin-08",
+    "repo": "gin",
+    "split": "test",
+    "ms": 0.39429200114682317,
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.125
+   },
+   {
+    "id": "gin-09",
+    "repo": "gin",
+    "split": "test",
+    "ms": 0.3875829861499369,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "gin-10",
+    "repo": "gin",
+    "split": "test",
+    "ms": 0.368415960110724,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.25
+   },
+   {
+    "id": "gin-11",
+    "repo": "gin",
+    "split": "test",
+    "ms": 0.37512503331527114,
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.1
+   },
+   {
+    "id": "gin-12",
+    "repo": "gin",
+    "split": "test",
+    "ms": 0.3647090052254498,
+    "recall@5": 0.5,
+    "recall@10": 0.5,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "gin-13",
+    "repo": "gin",
+    "split": "test",
+    "ms": 0.3598750336095691,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "gin-14",
+    "repo": "gin",
+    "split": "test",
+    "ms": 0.3726249560713768,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "gin-15",
+    "repo": "gin",
+    "split": "test",
+    "ms": 0.3531660186126828,
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.1
+   },
+   {
+    "id": "gin-16",
+    "repo": "gin",
+    "split": "test",
+    "ms": 0.36470801569521427,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.25
+   },
+   {
+    "id": "gin-17",
+    "repo": "gin",
+    "split": "test",
+    "ms": 0.36704097874462605,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "gin-18",
+    "repo": "gin",
+    "split": "test",
+    "ms": 0.3447500057518482,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-01",
+    "repo": "hono",
+    "split": "dev",
+    "ms": 0.9965829667635262,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-02",
+    "repo": "hono",
+    "split": "dev",
+    "ms": 0.6057500140741467,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-03",
+    "repo": "hono",
+    "split": "dev",
+    "ms": 0.530958001036197,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.3333333333333333
+   },
+   {
+    "id": "hono-04",
+    "repo": "hono",
+    "split": "dev",
+    "ms": 0.5365839460864663,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-05",
+    "repo": "hono",
+    "split": "dev",
+    "ms": 0.5273750284686685,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-06",
+    "repo": "hono",
+    "split": "dev",
+    "ms": 0.5419999943114817,
+    "recall@5": 0.0,
+    "recall@10": 0.5,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.1
+   },
+   {
+    "id": "hono-07",
+    "repo": "hono",
+    "split": "test",
+    "ms": 0.4719169810414314,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-08",
+    "repo": "hono",
+    "split": "test",
+    "ms": 0.47750002704560757,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-09",
+    "repo": "hono",
+    "split": "test",
+    "ms": 0.48104097368195653,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-10",
+    "repo": "hono",
+    "split": "test",
+    "ms": 0.5022499826736748,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-11",
+    "repo": "hono",
+    "split": "test",
+    "ms": 0.4974170005880296,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-12",
+    "repo": "hono",
+    "split": "test",
+    "ms": 0.4870420088991523,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-13",
+    "repo": "hono",
+    "split": "test",
+    "ms": 0.49708300502970815,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.25
+   },
+   {
+    "id": "hono-14",
+    "repo": "hono",
+    "split": "test",
+    "ms": 0.4878329928033054,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-15",
+    "repo": "hono",
+    "split": "test",
+    "ms": 0.5063340067863464,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-16",
+    "repo": "hono",
+    "split": "test",
+    "ms": 0.5055000074207783,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-17",
+    "repo": "hono",
+    "split": "test",
+    "ms": 0.46683300752192736,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-18",
+    "repo": "hono",
+    "split": "test",
+    "ms": 0.4656669916585088,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.0
+   }
+  ],
+  "BM25 + structure, line windows": [
+   {
+    "id": "flask-01",
+    "repo": "flask",
+    "split": "dev",
+    "ms": 2.0355419837869704,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "flask-02",
+    "repo": "flask",
+    "split": "dev",
+    "ms": 2.2687920136377215,
+    "recall@5": 0.5,
+    "recall@10": 0.5,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.2
+   },
+   {
+    "id": "flask-03",
+    "repo": "flask",
+    "split": "dev",
+    "ms": 1.0862919734790921,
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.16666666666666666
+   },
+   {
+    "id": "flask-04",
+    "repo": "flask",
+    "split": "dev",
+    "ms": 1.0130000300705433,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "flask-05",
+    "repo": "flask",
+    "split": "dev",
+    "ms": 1.013917033560574,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.2
+   },
+   {
+    "id": "flask-06",
+    "repo": "flask",
+    "split": "dev",
+    "ms": 1.615040993783623,
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.14285714285714285
+   },
+   {
+    "id": "flask-07",
+    "repo": "flask",
+    "split": "test",
+    "ms": 1.4727090019732714,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.5
+   },
+   {
+    "id": "flask-08",
+    "repo": "flask",
+    "split": "test",
+    "ms": 1.4479169622063637,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.3333333333333333
+   },
+   {
+    "id": "flask-09",
+    "repo": "flask",
+    "split": "test",
+    "ms": 1.5529170050285757,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "flask-10",
+    "repo": "flask",
+    "split": "test",
+    "ms": 1.4548749895766377,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "flask-11",
+    "repo": "flask",
+    "split": "test",
+    "ms": 1.5439160051755607,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.25
+   },
+   {
+    "id": "flask-12",
+    "repo": "flask",
+    "split": "test",
+    "ms": 1.3865839573554695,
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.16666666666666666
+   },
+   {
+    "id": "flask-13",
+    "repo": "flask",
+    "split": "test",
+    "ms": 0.5750830168835819,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "flask-14",
+    "repo": "flask",
+    "split": "test",
+    "ms": 1.2412919895723462,
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.14285714285714285
+   },
+   {
+    "id": "flask-15",
+    "repo": "flask",
+    "split": "test",
+    "ms": 0.9326249710284173,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.5
+   },
+   {
+    "id": "flask-16",
+    "repo": "flask",
+    "split": "test",
+    "ms": 0.9487500065006316,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "flask-17",
+    "repo": "flask",
+    "split": "test",
+    "ms": 1.1426249984651804,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "flask-18",
+    "repo": "flask",
+    "split": "test",
+    "ms": 0.8948749746195972,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.5
+   },
+   {
+    "id": "gin-01",
+    "repo": "gin",
+    "split": "dev",
+    "ms": 2.915707998909056,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "gin-02",
+    "repo": "gin",
+    "split": "dev",
+    "ms": 1.2134999851696193,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "gin-03",
+    "repo": "gin",
+    "split": "dev",
+    "ms": 3.754749952349812,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.3333333333333333
+   },
+   {
+    "id": "gin-04",
+    "repo": "gin",
+    "split": "dev",
+    "ms": 1.3706249883398414,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "gin-05",
+    "repo": "gin",
+    "split": "dev",
+    "ms": 1.9838330335915089,
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.125
+   },
+   {
+    "id": "gin-06",
+    "repo": "gin",
+    "split": "dev",
+    "ms": 0.6422500009648502,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.5,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "gin-07",
+    "repo": "gin",
+    "split": "test",
+    "ms": 0.9733340120874345,
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.14285714285714285
+   },
+   {
+    "id": "gin-08",
+    "repo": "gin",
+    "split": "test",
+    "ms": 0.6585830124095082,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "gin-09",
+    "repo": "gin",
+    "split": "test",
+    "ms": 1.0942909866571426,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "gin-10",
+    "repo": "gin",
+    "split": "test",
+    "ms": 1.378290995489806,
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.16666666666666666
+   },
+   {
+    "id": "gin-11",
+    "repo": "gin",
+    "split": "test",
+    "ms": 1.0716660181060433,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "gin-12",
+    "repo": "gin",
+    "split": "test",
+    "ms": 1.5453749801963568,
+    "recall@5": 0.5,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.25
+   },
+   {
+    "id": "gin-13",
+    "repo": "gin",
+    "split": "test",
+    "ms": 0.7184580317698419,
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.16666666666666666
+   },
+   {
+    "id": "gin-14",
+    "repo": "gin",
+    "split": "test",
+    "ms": 1.518416975159198,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "gin-15",
+    "repo": "gin",
+    "split": "test",
+    "ms": 0.9276249911636114,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "gin-16",
+    "repo": "gin",
+    "split": "test",
+    "ms": 0.6487089558504522,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "gin-17",
+    "repo": "gin",
+    "split": "test",
+    "ms": 0.9471250232309103,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.5
+   },
+   {
+    "id": "gin-18",
+    "repo": "gin",
+    "split": "test",
+    "ms": 0.8334169979207218,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.2
+   },
+   {
+    "id": "hono-01",
+    "repo": "hono",
+    "split": "dev",
+    "ms": 4.979999968782067,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "hono-02",
+    "repo": "hono",
+    "split": "dev",
+    "ms": 4.105792031623423,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-03",
+    "repo": "hono",
+    "split": "dev",
+    "ms": 1.6782080056145787,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.3333333333333333
+   },
+   {
+    "id": "hono-04",
+    "repo": "hono",
+    "split": "dev",
+    "ms": 2.9877920169383287,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-05",
+    "repo": "hono",
+    "split": "dev",
+    "ms": 2.020500018261373,
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.1
+   },
+   {
+    "id": "hono-06",
+    "repo": "hono",
+    "split": "dev",
+    "ms": 8.04874999448657,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-07",
+    "repo": "hono",
+    "split": "test",
+    "ms": 0.8073750068433583,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.25
+   },
+   {
+    "id": "hono-08",
+    "repo": "hono",
+    "split": "test",
+    "ms": 1.1146250180900097,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.5
+   },
+   {
+    "id": "hono-09",
+    "repo": "hono",
+    "split": "test",
+    "ms": 2.2687080199830234,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "hono-10",
+    "repo": "hono",
+    "split": "test",
+    "ms": 3.22345900349319,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-11",
+    "repo": "hono",
+    "split": "test",
+    "ms": 3.144875052385032,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.5
+   },
+   {
+    "id": "hono-12",
+    "repo": "hono",
+    "split": "test",
+    "ms": 1.1460409732535481,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-13",
+    "repo": "hono",
+    "split": "test",
+    "ms": 1.5895419637672603,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.25
+   },
+   {
+    "id": "hono-14",
+    "repo": "hono",
+    "split": "test",
+    "ms": 1.6863340279087424,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "hono-15",
+    "repo": "hono",
+    "split": "test",
+    "ms": 4.29037498543039,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-16",
+    "repo": "hono",
+    "split": "test",
+    "ms": 10.933624987956136,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.3333333333333333
+   },
+   {
+    "id": "hono-17",
+    "repo": "hono",
+    "split": "test",
+    "ms": 1.5012910007499158,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.25
+   },
+   {
+    "id": "hono-18",
+    "repo": "hono",
+    "split": "test",
+    "ms": 1.8072499660775065,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.25
+   }
+  ],
+  "BM25 + structure": [
+   {
+    "id": "flask-01",
+    "repo": "flask",
+    "split": "dev",
+    "ms": 0.9699169895611703,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "flask-02",
+    "repo": "flask",
+    "split": "dev",
+    "ms": 1.7038749647326767,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "flask-03",
+    "repo": "flask",
+    "split": "dev",
+    "ms": 1.111290999688208,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.2
+   },
+   {
+    "id": "flask-04",
+    "repo": "flask",
+    "split": "dev",
+    "ms": 0.985249993391335,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "flask-05",
+    "repo": "flask",
+    "split": "dev",
+    "ms": 0.8222500327974558,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "flask-06",
+    "repo": "flask",
+    "split": "dev",
+    "ms": 1.732375007122755,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "flask-07",
+    "repo": "flask",
+    "split": "test",
+    "ms": 1.134999969508499,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "flask-08",
+    "repo": "flask",
+    "split": "test",
+    "ms": 1.1862089741043746,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.25
+   },
+   {
+    "id": "flask-09",
+    "repo": "flask",
+    "split": "test",
+    "ms": 1.163582957815379,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "flask-10",
+    "repo": "flask",
+    "split": "test",
+    "ms": 1.398583990521729,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "flask-11",
+    "repo": "flask",
+    "split": "test",
+    "ms": 1.1085839942097664,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "flask-12",
+    "repo": "flask",
+    "split": "test",
+    "ms": 1.113375008571893,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.2
+   },
+   {
+    "id": "flask-13",
+    "repo": "flask",
+    "split": "test",
+    "ms": 0.5600419826805592,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "flask-14",
+    "repo": "flask",
+    "split": "test",
+    "ms": 1.135458005592227,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "flask-15",
+    "repo": "flask",
+    "split": "test",
+    "ms": 1.0214580106548965,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.3333333333333333
+   },
+   {
+    "id": "flask-16",
+    "repo": "flask",
+    "split": "test",
+    "ms": 1.1281250044703484,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "flask-17",
+    "repo": "flask",
+    "split": "test",
+    "ms": 1.187541987746954,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.5
+   },
+   {
+    "id": "flask-18",
+    "repo": "flask",
+    "split": "test",
+    "ms": 1.5924169565550983,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "gin-01",
+    "repo": "gin",
+    "split": "dev",
+    "ms": 1.1316250311210752,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "gin-02",
+    "repo": "gin",
+    "split": "dev",
+    "ms": 0.6777090020477772,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "gin-03",
+    "repo": "gin",
+    "split": "dev",
+    "ms": 0.5818749777972698,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "gin-04",
+    "repo": "gin",
+    "split": "dev",
+    "ms": 0.35979098174721,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.25
+   },
+   {
+    "id": "gin-05",
+    "repo": "gin",
+    "split": "dev",
+    "ms": 0.5914169596508145,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "gin-06",
+    "repo": "gin",
+    "split": "dev",
+    "ms": 0.5528339534066617,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.5,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "gin-07",
+    "repo": "gin",
+    "split": "test",
+    "ms": 0.9705409756861627,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.25
+   },
+   {
+    "id": "gin-08",
+    "repo": "gin",
+    "split": "test",
+    "ms": 0.8026249706745148,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "gin-09",
+    "repo": "gin",
+    "split": "test",
+    "ms": 0.8284590439870954,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "gin-10",
+    "repo": "gin",
+    "split": "test",
+    "ms": 0.9641250362619758,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.25
+   },
+   {
+    "id": "gin-11",
+    "repo": "gin",
+    "split": "test",
+    "ms": 0.5663749761879444,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "gin-12",
+    "repo": "gin",
+    "split": "test",
+    "ms": 0.39491598727181554,
+    "recall@5": 0.5,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.5
+   },
+   {
+    "id": "gin-13",
+    "repo": "gin",
+    "split": "test",
+    "ms": 0.384374987334013,
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.125
+   },
+   {
+    "id": "gin-14",
+    "repo": "gin",
+    "split": "test",
+    "ms": 2.1769580198451877,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "gin-15",
+    "repo": "gin",
+    "split": "test",
+    "ms": 1.2370830518193543,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "gin-16",
+    "repo": "gin",
+    "split": "test",
+    "ms": 5.594874965026975,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "gin-17",
+    "repo": "gin",
+    "split": "test",
+    "ms": 0.800665991846472,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "gin-18",
+    "repo": "gin",
+    "split": "test",
+    "ms": 3.878457995597273,
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.1111111111111111
+   },
+   {
+    "id": "hono-01",
+    "repo": "hono",
+    "split": "dev",
+    "ms": 21.741250006016344,
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.1
+   },
+   {
+    "id": "hono-02",
+    "repo": "hono",
+    "split": "dev",
+    "ms": 13.886625005397946,
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.16666666666666666
+   },
+   {
+    "id": "hono-03",
+    "repo": "hono",
+    "split": "dev",
+    "ms": 1.914417021907866,
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.16666666666666666
+   },
+   {
+    "id": "hono-04",
+    "repo": "hono",
+    "split": "dev",
+    "ms": 1.5312919858843088,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-05",
+    "repo": "hono",
+    "split": "dev",
+    "ms": 6.658500002231449,
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.1111111111111111
+   },
+   {
+    "id": "hono-06",
+    "repo": "hono",
+    "split": "dev",
+    "ms": 4.766499972902238,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-07",
+    "repo": "hono",
+    "split": "test",
+    "ms": 1.0288330377079546,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.2
+   },
+   {
+    "id": "hono-08",
+    "repo": "hono",
+    "split": "test",
+    "ms": 0.9609159897081554,
+    "recall@5": 0.5,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.5
+   },
+   {
+    "id": "hono-09",
+    "repo": "hono",
+    "split": "test",
+    "ms": 2.63516599079594,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.5
+   },
+   {
+    "id": "hono-10",
+    "repo": "hono",
+    "split": "test",
+    "ms": 2.693917020224035,
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.1
+   },
+   {
+    "id": "hono-11",
+    "repo": "hono",
+    "split": "test",
+    "ms": 3.288624982815236,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "hono-12",
+    "repo": "hono",
+    "split": "test",
+    "ms": 1.7469999729655683,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-13",
+    "repo": "hono",
+    "split": "test",
+    "ms": 1.6229579923674464,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.3333333333333333
+   },
+   {
+    "id": "hono-14",
+    "repo": "hono",
+    "split": "test",
+    "ms": 5.096166976727545,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "hono-15",
+    "repo": "hono",
+    "split": "test",
+    "ms": 14.863374992273748,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-16",
+    "repo": "hono",
+    "split": "test",
+    "ms": 1.839083037339151,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.2
+   },
+   {
+    "id": "hono-17",
+    "repo": "hono",
+    "split": "test",
+    "ms": 1.2869579950347543,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-18",
+    "repo": "hono",
+    "split": "test",
+    "ms": 10.226958023849875,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   }
+  ],
+  "Hybrid + structure, static model": [
+   {
+    "id": "flask-01",
+    "repo": "flask",
+    "split": "dev",
+    "ms": 1.5553749981336296,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "flask-02",
+    "repo": "flask",
+    "split": "dev",
+    "ms": 2.3177919792942703,
+    "recall@5": 0.5,
+    "recall@10": 0.5,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.3333333333333333
+   },
+   {
+    "id": "flask-03",
+    "repo": "flask",
+    "split": "dev",
+    "ms": 1.8290409934706986,
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.14285714285714285
+   },
+   {
+    "id": "flask-04",
+    "repo": "flask",
+    "split": "dev",
+    "ms": 7.689707970712334,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "flask-05",
+    "repo": "flask",
+    "split": "dev",
+    "ms": 12.401666957885027,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "flask-06",
+    "repo": "flask",
+    "split": "dev",
+    "ms": 4.920249979477376,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "flask-07",
+    "repo": "flask",
+    "split": "test",
+    "ms": 2.4703749804757535,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "flask-08",
+    "repo": "flask",
+    "split": "test",
+    "ms": 9.157333988696337,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.3333333333333333
+   },
+   {
+    "id": "flask-09",
+    "repo": "flask",
+    "split": "test",
+    "ms": 2.425084006972611,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "flask-10",
+    "repo": "flask",
+    "split": "test",
+    "ms": 10.341625020373613,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "flask-11",
+    "repo": "flask",
+    "split": "test",
+    "ms": 6.549583049491048,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "flask-12",
+    "repo": "flask",
+    "split": "test",
+    "ms": 8.13174998620525,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.3333333333333333
+   },
+   {
+    "id": "flask-13",
+    "repo": "flask",
+    "split": "test",
+    "ms": 2.139125019311905,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "flask-14",
+    "repo": "flask",
+    "split": "test",
+    "ms": 2.7537919813767076,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "flask-15",
+    "repo": "flask",
+    "split": "test",
+    "ms": 3.271541965659708,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.5
+   },
+   {
+    "id": "flask-16",
+    "repo": "flask",
+    "split": "test",
+    "ms": 1.9112079753540456,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "flask-17",
+    "repo": "flask",
+    "split": "test",
+    "ms": 2.3168750340119004,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "flask-18",
+    "repo": "flask",
+    "split": "test",
+    "ms": 1.8038330017589033,
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.16666666666666666
+   },
+   {
+    "id": "gin-01",
+    "repo": "gin",
+    "split": "dev",
+    "ms": 6.7917919950559735,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "gin-02",
+    "repo": "gin",
+    "split": "dev",
+    "ms": 2.1339170052669942,
+    "recall@5": 0.5,
+    "recall@10": 0.5,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.3333333333333333
+   },
+   {
+    "id": "gin-03",
+    "repo": "gin",
+    "split": "dev",
+    "ms": 2.8424159972928464,
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.16666666666666666
+   },
+   {
+    "id": "gin-04",
+    "repo": "gin",
+    "split": "dev",
+    "ms": 4.900792031548917,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.5
+   },
+   {
+    "id": "gin-05",
+    "repo": "gin",
+    "split": "dev",
+    "ms": 4.133916983846575,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "gin-06",
+    "repo": "gin",
+    "split": "dev",
+    "ms": 1.9410839886404574,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.5,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "gin-07",
+    "repo": "gin",
+    "split": "test",
+    "ms": 1.576291979290545,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.25
+   },
+   {
+    "id": "gin-08",
+    "repo": "gin",
+    "split": "test",
+    "ms": 1.2835829984396696,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "gin-09",
+    "repo": "gin",
+    "split": "test",
+    "ms": 1.256791001651436,
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.16666666666666666
+   },
+   {
+    "id": "gin-10",
+    "repo": "gin",
+    "split": "test",
+    "ms": 1.4675830025225878,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "gin-11",
+    "repo": "gin",
+    "split": "test",
+    "ms": 3.8909169961698353,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.5
+   },
+   {
+    "id": "gin-12",
+    "repo": "gin",
+    "split": "test",
+    "ms": 13.11316597275436,
+    "recall@5": 0.5,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "gin-13",
+    "repo": "gin",
+    "split": "test",
+    "ms": 0.9459999855607748,
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.125
+   },
+   {
+    "id": "gin-14",
+    "repo": "gin",
+    "split": "test",
+    "ms": 2.254582999739796,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.5
+   },
+   {
+    "id": "gin-15",
+    "repo": "gin",
+    "split": "test",
+    "ms": 1.511832990217954,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "gin-16",
+    "repo": "gin",
+    "split": "test",
+    "ms": 1.1306669912301004,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "gin-17",
+    "repo": "gin",
+    "split": "test",
+    "ms": 1.2280410155653954,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.3333333333333333
+   },
+   {
+    "id": "gin-18",
+    "repo": "gin",
+    "split": "test",
+    "ms": 1.3225000002421439,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-01",
+    "repo": "hono",
+    "split": "dev",
+    "ms": 20.56224999250844,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.3333333333333333
+   },
+   {
+    "id": "hono-02",
+    "repo": "hono",
+    "split": "dev",
+    "ms": 42.38362499745563,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.3333333333333333
+   },
+   {
+    "id": "hono-03",
+    "repo": "hono",
+    "split": "dev",
+    "ms": 1.9707090104930103,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "hono-04",
+    "repo": "hono",
+    "split": "dev",
+    "ms": 8.336749975569546,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-05",
+    "repo": "hono",
+    "split": "dev",
+    "ms": 1.9738749833777547,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.3333333333333333
+   },
+   {
+    "id": "hono-06",
+    "repo": "hono",
+    "split": "dev",
+    "ms": 4.380500002298504,
+    "recall@5": 0.5,
+    "recall@10": 0.5,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.2
+   },
+   {
+    "id": "hono-07",
+    "repo": "hono",
+    "split": "test",
+    "ms": 5.986250005662441,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.2
+   },
+   {
+    "id": "hono-08",
+    "repo": "hono",
+    "split": "test",
+    "ms": 2.6634999667294323,
+    "recall@5": 0.5,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.5
+   },
+   {
+    "id": "hono-09",
+    "repo": "hono",
+    "split": "test",
+    "ms": 1.8573330016806722,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-10",
+    "repo": "hono",
+    "split": "test",
+    "ms": 2.1542079630307853,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-11",
+    "repo": "hono",
+    "split": "test",
+    "ms": 2.6423330418765545,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "hono-12",
+    "repo": "hono",
+    "split": "test",
+    "ms": 1.542417041491717,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-13",
+    "repo": "hono",
+    "split": "test",
+    "ms": 1.7781250062398612,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "hono-14",
+    "repo": "hono",
+    "split": "test",
+    "ms": 2.0004999823868275,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.5
+   },
+   {
+    "id": "hono-15",
+    "repo": "hono",
+    "split": "test",
+    "ms": 2.509874990209937,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-16",
+    "repo": "hono",
+    "split": "test",
+    "ms": 2.7669999981299043,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-17",
+    "repo": "hono",
+    "split": "test",
+    "ms": 2.056957979220897,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-18",
+    "repo": "hono",
+    "split": "test",
+    "ms": 2.2696249652653933,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.0
+   }
+  ],
+  "Vector, bge-small": [
+   {
+    "id": "flask-01",
+    "repo": "flask",
+    "split": "dev",
+    "ms": 34.28333398187533,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "flask-02",
+    "repo": "flask",
+    "split": "dev",
+    "ms": 13.486500014550984,
+    "recall@5": 0.5,
+    "recall@10": 0.5,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "flask-03",
+    "repo": "flask",
+    "split": "dev",
+    "ms": 20.995291997678578,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.2
+   },
+   {
+    "id": "flask-04",
+    "repo": "flask",
+    "split": "dev",
+    "ms": 25.24183300556615,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "flask-05",
+    "repo": "flask",
+    "split": "dev",
+    "ms": 40.86541599826887,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "flask-06",
+    "repo": "flask",
+    "split": "dev",
+    "ms": 15.047125052660704,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "flask-07",
+    "repo": "flask",
+    "split": "test",
+    "ms": 13.13675002893433,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "flask-08",
+    "repo": "flask",
+    "split": "test",
+    "ms": 22.255665971897542,
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.16666666666666666
+   },
+   {
+    "id": "flask-09",
+    "repo": "flask",
+    "split": "test",
+    "ms": 11.66066701989621,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "flask-10",
+    "repo": "flask",
+    "split": "test",
+    "ms": 10.005459014791995,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.3333333333333333
+   },
+   {
+    "id": "flask-11",
+    "repo": "flask",
+    "split": "test",
+    "ms": 18.11333402292803,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.3333333333333333
+   },
+   {
+    "id": "flask-12",
+    "repo": "flask",
+    "split": "test",
+    "ms": 12.45224999729544,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.5
+   },
+   {
+    "id": "flask-13",
+    "repo": "flask",
+    "split": "test",
+    "ms": 6.243040959816426,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "flask-14",
+    "repo": "flask",
+    "split": "test",
+    "ms": 72.71699997363612,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.25
+   },
+   {
+    "id": "flask-15",
+    "repo": "flask",
+    "split": "test",
+    "ms": 8.4314169944264,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "flask-16",
+    "repo": "flask",
+    "split": "test",
+    "ms": 22.90004101814702,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.5
+   },
+   {
+    "id": "flask-17",
+    "repo": "flask",
+    "split": "test",
+    "ms": 10.350915952585638,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.5
+   },
+   {
+    "id": "flask-18",
+    "repo": "flask",
+    "split": "test",
+    "ms": 9.004499996080995,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.2
+   },
+   {
+    "id": "gin-01",
+    "repo": "gin",
+    "split": "dev",
+    "ms": 40.033416997175664,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "gin-02",
+    "repo": "gin",
+    "split": "dev",
+    "ms": 10.3224579943344,
+    "recall@5": 0.5,
+    "recall@10": 0.5,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "gin-03",
+    "repo": "gin",
+    "split": "dev",
+    "ms": 9.837749996222556,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "gin-04",
+    "repo": "gin",
+    "split": "dev",
+    "ms": 8.546333003323525,
+    "recall@5": 0.5,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.5
+   },
+   {
+    "id": "gin-05",
+    "repo": "gin",
+    "split": "dev",
+    "ms": 7.380625000223517,
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.1111111111111111
+   },
+   {
+    "id": "gin-06",
+    "repo": "gin",
+    "split": "dev",
+    "ms": 6.6904579871334136,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "gin-07",
+    "repo": "gin",
+    "split": "test",
+    "ms": 6.238917005248368,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "gin-08",
+    "repo": "gin",
+    "split": "test",
+    "ms": 3.7617500056512654,
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.14285714285714285
+   },
+   {
+    "id": "gin-09",
+    "repo": "gin",
+    "split": "test",
+    "ms": 16.03491697460413,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.5
+   },
+   {
+    "id": "gin-10",
+    "repo": "gin",
+    "split": "test",
+    "ms": 4.545791947748512,
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.1111111111111111
+   },
+   {
+    "id": "gin-11",
+    "repo": "gin",
+    "split": "test",
+    "ms": 5.837875010911375,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "gin-12",
+    "repo": "gin",
+    "split": "test",
+    "ms": 10.803834011312574,
+    "recall@5": 0.0,
+    "recall@10": 0.5,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.16666666666666666
+   },
+   {
+    "id": "gin-13",
+    "repo": "gin",
+    "split": "test",
+    "ms": 32.042333972640336,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "gin-14",
+    "repo": "gin",
+    "split": "test",
+    "ms": 20.078999979887158,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.25
+   },
+   {
+    "id": "gin-15",
+    "repo": "gin",
+    "split": "test",
+    "ms": 8.038291009142995,
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.16666666666666666
+   },
+   {
+    "id": "gin-16",
+    "repo": "gin",
+    "split": "test",
+    "ms": 11.540208011865616,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "gin-17",
+    "repo": "gin",
+    "split": "test",
+    "ms": 9.63570800377056,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "gin-18",
+    "repo": "gin",
+    "split": "test",
+    "ms": 9.21083299908787,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-01",
+    "repo": "hono",
+    "split": "dev",
+    "ms": 24.825125001370907,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-02",
+    "repo": "hono",
+    "split": "dev",
+    "ms": 16.163457999937236,
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.1
+   },
+   {
+    "id": "hono-03",
+    "repo": "hono",
+    "split": "dev",
+    "ms": 437.3146669822745,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-04",
+    "repo": "hono",
+    "split": "dev",
+    "ms": 105.3062499850057,
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.1111111111111111
+   },
+   {
+    "id": "hono-05",
+    "repo": "hono",
+    "split": "dev",
+    "ms": 8.11662495834753,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-06",
+    "repo": "hono",
+    "split": "dev",
+    "ms": 8.658749982714653,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-07",
+    "repo": "hono",
+    "split": "test",
+    "ms": 10.995374992489815,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-08",
+    "repo": "hono",
+    "split": "test",
+    "ms": 10.019959008786827,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.5
+   },
+   {
+    "id": "hono-09",
+    "repo": "hono",
+    "split": "test",
+    "ms": 6.5467500244267285,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-10",
+    "repo": "hono",
+    "split": "test",
+    "ms": 11.988417012616992,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-11",
+    "repo": "hono",
+    "split": "test",
+    "ms": 34.77520798332989,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.3333333333333333
+   },
+   {
+    "id": "hono-12",
+    "repo": "hono",
+    "split": "test",
+    "ms": 5.933000007644296,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.25
+   },
+   {
+    "id": "hono-13",
+    "repo": "hono",
+    "split": "test",
+    "ms": 8.583832997828722,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-14",
+    "repo": "hono",
+    "split": "test",
+    "ms": 12.504999991506338,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-15",
+    "repo": "hono",
+    "split": "test",
+    "ms": 8.53716698475182,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.3333333333333333
+   },
+   {
+    "id": "hono-16",
+    "repo": "hono",
+    "split": "test",
+    "ms": 8.898083004169166,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-17",
+    "repo": "hono",
+    "split": "test",
+    "ms": 21.699208999052644,
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.14285714285714285
+   },
+   {
+    "id": "hono-18",
+    "repo": "hono",
+    "split": "test",
+    "ms": 6.3541659619659185,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.5
+   }
+  ],
+  "Hybrid (RRF), bge-small": [
+   {
+    "id": "flask-01",
+    "repo": "flask",
+    "split": "dev",
+    "ms": 14.834041998255998,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.25
+   },
+   {
+    "id": "flask-02",
+    "repo": "flask",
+    "split": "dev",
+    "ms": 12.245666002854705,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "flask-03",
+    "repo": "flask",
+    "split": "dev",
+    "ms": 9.295875031966716,
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.125
+   },
+   {
+    "id": "flask-04",
+    "repo": "flask",
+    "split": "dev",
+    "ms": 40.20229203160852,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "flask-05",
+    "repo": "flask",
+    "split": "dev",
+    "ms": 29.940916982013732,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "flask-06",
+    "repo": "flask",
+    "split": "dev",
+    "ms": 9.322541009169072,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "flask-07",
+    "repo": "flask",
+    "split": "test",
+    "ms": 23.808249970898032,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "flask-08",
+    "repo": "flask",
+    "split": "test",
+    "ms": 26.497291983105242,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.2
+   },
+   {
+    "id": "flask-09",
+    "repo": "flask",
+    "split": "test",
+    "ms": 75.89254202321172,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "flask-10",
+    "repo": "flask",
+    "split": "test",
+    "ms": 15.859875013120472,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.5
+   },
+   {
+    "id": "flask-11",
+    "repo": "flask",
+    "split": "test",
+    "ms": 182.49766697408631,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "flask-12",
+    "repo": "flask",
+    "split": "test",
+    "ms": 11.97766698896885,
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.14285714285714285
+   },
+   {
+    "id": "flask-13",
+    "repo": "flask",
+    "split": "test",
+    "ms": 11.844665976241231,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "flask-14",
+    "repo": "flask",
+    "split": "test",
+    "ms": 12.92154099792242,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.5
+   },
+   {
+    "id": "flask-15",
+    "repo": "flask",
+    "split": "test",
+    "ms": 8.909334021154791,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.5
+   },
+   {
+    "id": "flask-16",
+    "repo": "flask",
+    "split": "test",
+    "ms": 9.954667009878904,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.5
+   },
+   {
+    "id": "flask-17",
+    "repo": "flask",
+    "split": "test",
+    "ms": 10.988665977492929,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "flask-18",
+    "repo": "flask",
+    "split": "test",
+    "ms": 12.664708017837256,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.3333333333333333
+   },
+   {
+    "id": "gin-01",
+    "repo": "gin",
+    "split": "dev",
+    "ms": 41.04712494881824,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "gin-02",
+    "repo": "gin",
+    "split": "dev",
+    "ms": 27.52916602184996,
+    "recall@5": 0.5,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "gin-03",
+    "repo": "gin",
+    "split": "dev",
+    "ms": 31.444374995771796,
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.125
+   },
+   {
+    "id": "gin-04",
+    "repo": "gin",
+    "split": "dev",
+    "ms": 25.182624987792224,
+    "recall@5": 0.5,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.3333333333333333
+   },
+   {
+    "id": "gin-05",
+    "repo": "gin",
+    "split": "dev",
+    "ms": 9.41629201406613,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "gin-06",
+    "repo": "gin",
+    "split": "dev",
+    "ms": 15.572124975733459,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "gin-07",
+    "repo": "gin",
+    "split": "test",
+    "ms": 19.03541700448841,
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.125
+   },
+   {
+    "id": "gin-08",
+    "repo": "gin",
+    "split": "test",
+    "ms": 11.426833982113749,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.5
+   },
+   {
+    "id": "gin-09",
+    "repo": "gin",
+    "split": "test",
+    "ms": 14.69899999210611,
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.16666666666666666
+   },
+   {
+    "id": "gin-10",
+    "repo": "gin",
+    "split": "test",
+    "ms": 17.901792016346008,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "gin-11",
+    "repo": "gin",
+    "split": "test",
+    "ms": 31.43037500558421,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "gin-12",
+    "repo": "gin",
+    "split": "test",
+    "ms": 20.6980420043692,
+    "recall@5": 0.5,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.3333333333333333
+   },
+   {
+    "id": "gin-13",
+    "repo": "gin",
+    "split": "test",
+    "ms": 17.698415962513536,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "gin-14",
+    "repo": "gin",
+    "split": "test",
+    "ms": 43.01566700451076,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.2
+   },
+   {
+    "id": "gin-15",
+    "repo": "gin",
+    "split": "test",
+    "ms": 16.074999992270023,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.3333333333333333
+   },
+   {
+    "id": "gin-16",
+    "repo": "gin",
+    "split": "test",
+    "ms": 17.411415989045054,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "gin-17",
+    "repo": "gin",
+    "split": "test",
+    "ms": 12.262500007636845,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "gin-18",
+    "repo": "gin",
+    "split": "test",
+    "ms": 16.712875047232956,
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.1111111111111111
+   },
+   {
+    "id": "hono-01",
+    "repo": "hono",
+    "split": "dev",
+    "ms": 293.16591599490494,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-02",
+    "repo": "hono",
+    "split": "dev",
+    "ms": 28.40333298081532,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.25
+   },
+   {
+    "id": "hono-03",
+    "repo": "hono",
+    "split": "dev",
+    "ms": 24.364958982914686,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "hono-04",
+    "repo": "hono",
+    "split": "dev",
+    "ms": 24.234832962974906,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-05",
+    "repo": "hono",
+    "split": "dev",
+    "ms": 18.897750007454306,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-06",
+    "repo": "hono",
+    "split": "dev",
+    "ms": 12.63879198813811,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-07",
+    "repo": "hono",
+    "split": "test",
+    "ms": 9.439957968425006,
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.1111111111111111
+   },
+   {
+    "id": "hono-08",
+    "repo": "hono",
+    "split": "test",
+    "ms": 15.445083030499518,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.5
+   },
+   {
+    "id": "hono-09",
+    "repo": "hono",
+    "split": "test",
+    "ms": 7.324083999264985,
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.125
+   },
+   {
+    "id": "hono-10",
+    "repo": "hono",
+    "split": "test",
+    "ms": 10.569916979875416,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-11",
+    "repo": "hono",
+    "split": "test",
+    "ms": 10.179540957324207,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.3333333333333333
+   },
+   {
+    "id": "hono-12",
+    "repo": "hono",
+    "split": "test",
+    "ms": 7.4817080167122185,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-13",
+    "repo": "hono",
+    "split": "test",
+    "ms": 7.7687500161118805,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-14",
+    "repo": "hono",
+    "split": "test",
+    "ms": 35.51549999974668,
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.1111111111111111
+   },
+   {
+    "id": "hono-15",
+    "repo": "hono",
+    "split": "test",
+    "ms": 9.590707952156663,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.25
+   },
+   {
+    "id": "hono-16",
+    "repo": "hono",
+    "split": "test",
+    "ms": 20.41895902948454,
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.1
+   },
+   {
+    "id": "hono-17",
+    "repo": "hono",
+    "split": "test",
+    "ms": 14.599333051592112,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-18",
+    "repo": "hono",
+    "split": "test",
+    "ms": 20.51245898474008,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   }
+  ],
+  "Hybrid + structure, bge-small, line windows": [
+   {
+    "id": "flask-01",
+    "repo": "flask",
+    "split": "dev",
+    "ms": 43.09545800788328,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "flask-02",
+    "repo": "flask",
+    "split": "dev",
+    "ms": 18.186750006861985,
+    "recall@5": 0.5,
+    "recall@10": 0.5,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.5
+   },
+   {
+    "id": "flask-03",
+    "repo": "flask",
+    "split": "dev",
+    "ms": 15.979417017661035,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.25
+   },
+   {
+    "id": "flask-04",
+    "repo": "flask",
+    "split": "dev",
+    "ms": 7.95899995137006,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "flask-05",
+    "repo": "flask",
+    "split": "dev",
+    "ms": 15.802625042852014,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.3333333333333333
+   },
+   {
+    "id": "flask-06",
+    "repo": "flask",
+    "split": "dev",
+    "ms": 7.260375015903264,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "flask-07",
+    "repo": "flask",
+    "split": "test",
+    "ms": 10.4372079949826,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "flask-08",
+    "repo": "flask",
+    "split": "test",
+    "ms": 9.661249991040677,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.5
+   },
+   {
+    "id": "flask-09",
+    "repo": "flask",
+    "split": "test",
+    "ms": 40.36770801758394,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "flask-10",
+    "repo": "flask",
+    "split": "test",
+    "ms": 10.146417014766484,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "flask-11",
+    "repo": "flask",
+    "split": "test",
+    "ms": 10.545250028371811,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.5
+   },
+   {
+    "id": "flask-12",
+    "repo": "flask",
+    "split": "test",
+    "ms": 10.107958980370313,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.3333333333333333
+   },
+   {
+    "id": "flask-13",
+    "repo": "flask",
+    "split": "test",
+    "ms": 10.276499961037189,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "flask-14",
+    "repo": "flask",
+    "split": "test",
+    "ms": 29.481165984179825,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.3333333333333333
+   },
+   {
+    "id": "flask-15",
+    "repo": "flask",
+    "split": "test",
+    "ms": 4.722291021607816,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.5
+   },
+   {
+    "id": "flask-16",
+    "repo": "flask",
+    "split": "test",
+    "ms": 8.783999946899712,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "flask-17",
+    "repo": "flask",
+    "split": "test",
+    "ms": 13.60079098958522,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "flask-18",
+    "repo": "flask",
+    "split": "test",
+    "ms": 6.122958031482995,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "gin-01",
+    "repo": "gin",
+    "split": "dev",
+    "ms": 25.0296660233289,
+    "recall@5": 0.5,
+    "recall@10": 0.5,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.3333333333333333
+   },
+   {
+    "id": "gin-02",
+    "repo": "gin",
+    "split": "dev",
+    "ms": 6.392624985892326,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "gin-03",
+    "repo": "gin",
+    "split": "dev",
+    "ms": 6.621916021686047,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.3333333333333333
+   },
+   {
+    "id": "gin-04",
+    "repo": "gin",
+    "split": "dev",
+    "ms": 5.067291960585862,
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.14285714285714285
+   },
+   {
+    "id": "gin-05",
+    "repo": "gin",
+    "split": "dev",
+    "ms": 4.667708999477327,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.5
+   },
+   {
+    "id": "gin-06",
+    "repo": "gin",
+    "split": "dev",
+    "ms": 4.616416001226753,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.5,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "gin-07",
+    "repo": "gin",
+    "split": "test",
+    "ms": 5.473500001244247,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.25
+   },
+   {
+    "id": "gin-08",
+    "repo": "gin",
+    "split": "test",
+    "ms": 4.6232499880716205,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "gin-09",
+    "repo": "gin",
+    "split": "test",
+    "ms": 5.4489169851876795,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.3333333333333333
+   },
+   {
+    "id": "gin-10",
+    "repo": "gin",
+    "split": "test",
+    "ms": 5.396624968852848,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "gin-11",
+    "repo": "gin",
+    "split": "test",
+    "ms": 224.92470795987174,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.5
+   },
+   {
+    "id": "gin-12",
+    "repo": "gin",
+    "split": "test",
+    "ms": 14.387624978553504,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.5
+   },
+   {
+    "id": "gin-13",
+    "repo": "gin",
+    "split": "test",
+    "ms": 22.262124984990805,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.3333333333333333
+   },
+   {
+    "id": "gin-14",
+    "repo": "gin",
+    "split": "test",
+    "ms": 33.55720895342529,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "gin-15",
+    "repo": "gin",
+    "split": "test",
+    "ms": 10.597333952318877,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "gin-16",
+    "repo": "gin",
+    "split": "test",
+    "ms": 12.275125016458333,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "gin-17",
+    "repo": "gin",
+    "split": "test",
+    "ms": 9.323667036369443,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.5
+   },
+   {
+    "id": "gin-18",
+    "repo": "gin",
+    "split": "test",
+    "ms": 15.134916990064085,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.25
+   },
+   {
+    "id": "hono-01",
+    "repo": "hono",
+    "split": "dev",
+    "ms": 8.815374982077628,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.2
+   },
+   {
+    "id": "hono-02",
+    "repo": "hono",
+    "split": "dev",
+    "ms": 8.606167044490576,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-03",
+    "repo": "hono",
+    "split": "dev",
+    "ms": 34.36770796542987,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "hono-04",
+    "repo": "hono",
+    "split": "dev",
+    "ms": 10.939750005491078,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-05",
+    "repo": "hono",
+    "split": "dev",
+    "ms": 10.099583014380187,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-06",
+    "repo": "hono",
+    "split": "dev",
+    "ms": 10.119792015757412,
+    "recall@5": 0.0,
+    "recall@10": 0.5,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.16666666666666666
+   },
+   {
+    "id": "hono-07",
+    "repo": "hono",
+    "split": "test",
+    "ms": 10.956624988466501,
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.14285714285714285
+   },
+   {
+    "id": "hono-08",
+    "repo": "hono",
+    "split": "test",
+    "ms": 8.785124984569848,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "hono-09",
+    "repo": "hono",
+    "split": "test",
+    "ms": 8.931457996368408,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.5
+   },
+   {
+    "id": "hono-10",
+    "repo": "hono",
+    "split": "test",
+    "ms": 13.138041947968304,
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.16666666666666666
+   },
+   {
+    "id": "hono-11",
+    "repo": "hono",
+    "split": "test",
+    "ms": 19.236041989643127,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.5
+   },
+   {
+    "id": "hono-12",
+    "repo": "hono",
+    "split": "test",
+    "ms": 16.24091702979058,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-13",
+    "repo": "hono",
+    "split": "test",
+    "ms": 11.578416975680739,
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.125
+   },
+   {
+    "id": "hono-14",
+    "repo": "hono",
+    "split": "test",
+    "ms": 32.60533302091062,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "hono-15",
+    "repo": "hono",
+    "split": "test",
+    "ms": 12.951416021678597,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.3333333333333333
+   },
+   {
+    "id": "hono-16",
+    "repo": "hono",
+    "split": "test",
+    "ms": 16.59487496362999,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.5
+   },
+   {
+    "id": "hono-17",
+    "repo": "hono",
+    "split": "test",
+    "ms": 14.883166993968189,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.3333333333333333
+   },
+   {
+    "id": "hono-18",
+    "repo": "hono",
+    "split": "test",
+    "ms": 16.482291975989938,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.5
+   }
+  ],
+  "**Hybrid + structure, bge-small (default)**": [
+   {
+    "id": "flask-01",
+    "repo": "flask",
+    "split": "dev",
+    "ms": 13.626375002786517,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.5
+   },
+   {
+    "id": "flask-02",
+    "repo": "flask",
+    "split": "dev",
+    "ms": 126.87595799798146,
+    "recall@5": 0.5,
+    "recall@10": 0.5,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.2
+   },
+   {
+    "id": "flask-03",
+    "repo": "flask",
+    "split": "dev",
+    "ms": 17.973915964830667,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.2
+   },
+   {
+    "id": "flask-04",
+    "repo": "flask",
+    "split": "dev",
+    "ms": 16.522832971531898,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "flask-05",
+    "repo": "flask",
+    "split": "dev",
+    "ms": 14.08687501680106,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "flask-06",
+    "repo": "flask",
+    "split": "dev",
+    "ms": 20.251167006790638,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "flask-07",
+    "repo": "flask",
+    "split": "test",
+    "ms": 12.808375002350658,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "flask-08",
+    "repo": "flask",
+    "split": "test",
+    "ms": 18.137708015274256,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "flask-09",
+    "repo": "flask",
+    "split": "test",
+    "ms": 27.096666977740824,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "flask-10",
+    "repo": "flask",
+    "split": "test",
+    "ms": 8.919708023313433,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "flask-11",
+    "repo": "flask",
+    "split": "test",
+    "ms": 9.50370798818767,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "flask-12",
+    "repo": "flask",
+    "split": "test",
+    "ms": 8.264333009719849,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.5
+   },
+   {
+    "id": "flask-13",
+    "repo": "flask",
+    "split": "test",
+    "ms": 7.6974580297246575,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "flask-14",
+    "repo": "flask",
+    "split": "test",
+    "ms": 16.79104199865833,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.5
+   },
+   {
+    "id": "flask-15",
+    "repo": "flask",
+    "split": "test",
+    "ms": 39.5198329933919,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "flask-16",
+    "repo": "flask",
+    "split": "test",
+    "ms": 368.51883301278576,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "flask-17",
+    "repo": "flask",
+    "split": "test",
+    "ms": 15.290417009964585,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "flask-18",
+    "repo": "flask",
+    "split": "test",
+    "ms": 13.631250010803342,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.5
+   },
+   {
+    "id": "gin-01",
+    "repo": "gin",
+    "split": "dev",
+    "ms": 15.387583000119776,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "gin-02",
+    "repo": "gin",
+    "split": "dev",
+    "ms": 10.32175001455471,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "gin-03",
+    "repo": "gin",
+    "split": "dev",
+    "ms": 17.743583011906594,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.3333333333333333
+   },
+   {
+    "id": "gin-04",
+    "repo": "gin",
+    "split": "dev",
+    "ms": 11.754625011235476,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.5
+   },
+   {
+    "id": "gin-05",
+    "repo": "gin",
+    "split": "dev",
+    "ms": 12.897542037535459,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.3333333333333333
+   },
+   {
+    "id": "gin-06",
+    "repo": "gin",
+    "split": "dev",
+    "ms": 14.18179098982364,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.5,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "gin-07",
+    "repo": "gin",
+    "split": "test",
+    "ms": 12.461042031645775,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "gin-08",
+    "repo": "gin",
+    "split": "test",
+    "ms": 16.678541956935078,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.5
+   },
+   {
+    "id": "gin-09",
+    "repo": "gin",
+    "split": "test",
+    "ms": 13.903583982028067,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.3333333333333333
+   },
+   {
+    "id": "gin-10",
+    "repo": "gin",
+    "split": "test",
+    "ms": 13.95266701001674,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "gin-11",
+    "repo": "gin",
+    "split": "test",
+    "ms": 10.76808403013274,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "gin-12",
+    "repo": "gin",
+    "split": "test",
+    "ms": 24.73870903486386,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.5
+   },
+   {
+    "id": "gin-13",
+    "repo": "gin",
+    "split": "test",
+    "ms": 17.97891699243337,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "gin-14",
+    "repo": "gin",
+    "split": "test",
+    "ms": 34.06758402707055,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "gin-15",
+    "repo": "gin",
+    "split": "test",
+    "ms": 24.67570803128183,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.5
+   },
+   {
+    "id": "gin-16",
+    "repo": "gin",
+    "split": "test",
+    "ms": 11.953750043176115,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "gin-17",
+    "repo": "gin",
+    "split": "test",
+    "ms": 6.936666963156313,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "gin-18",
+    "repo": "gin",
+    "split": "test",
+    "ms": 22.29729195823893,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "hono-01",
+    "repo": "hono",
+    "split": "dev",
+    "ms": 23.976541007868946,
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.125
+   },
+   {
+    "id": "hono-02",
+    "repo": "hono",
+    "split": "dev",
+    "ms": 11.574707983527333,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.3333333333333333
+   },
+   {
+    "id": "hono-03",
+    "repo": "hono",
+    "split": "dev",
+    "ms": 8.436249976512045,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "hono-04",
+    "repo": "hono",
+    "split": "dev",
+    "ms": 16.86591695761308,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.2
+   },
+   {
+    "id": "hono-05",
+    "repo": "hono",
+    "split": "dev",
+    "ms": 19.271959026809782,
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.16666666666666666
+   },
+   {
+    "id": "hono-06",
+    "repo": "hono",
+    "split": "dev",
+    "ms": 18.86454102350399,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-07",
+    "repo": "hono",
+    "split": "test",
+    "ms": 6.784041994251311,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.2
+   },
+   {
+    "id": "hono-08",
+    "repo": "hono",
+    "split": "test",
+    "ms": 5.587375024333596,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.5
+   },
+   {
+    "id": "hono-09",
+    "repo": "hono",
+    "split": "test",
+    "ms": 5.929083039518446,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.5
+   },
+   {
+    "id": "hono-10",
+    "repo": "hono",
+    "split": "test",
+    "ms": 7.998166955076158,
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.1111111111111111
+   },
+   {
+    "id": "hono-11",
+    "repo": "hono",
+    "split": "test",
+    "ms": 8.525250013917685,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "hono-12",
+    "repo": "hono",
+    "split": "test",
+    "ms": 6.360750005114824,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-13",
+    "repo": "hono",
+    "split": "test",
+    "ms": 38.7547499849461,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-14",
+    "repo": "hono",
+    "split": "test",
+    "ms": 12.696374964434654,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.3333333333333333
+   },
+   {
+    "id": "hono-15",
+    "repo": "hono",
+    "split": "test",
+    "ms": 21.126750041730702,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.5
+   },
+   {
+    "id": "hono-16",
+    "repo": "hono",
+    "split": "test",
+    "ms": 24.620791955385357,
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.16666666666666666
+   },
+   {
+    "id": "hono-17",
+    "repo": "hono",
+    "split": "test",
+    "ms": 57.942708022892475,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-18",
+    "repo": "hono",
+    "split": "test",
+    "ms": 15.675375005230308,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   }
+  ],
+  "Hybrid + structure + re-rank, bge-small": [
+   {
+    "id": "flask-01",
+    "repo": "flask",
+    "split": "dev",
+    "ms": 467.8243749658577,
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.1111111111111111
+   },
+   {
+    "id": "flask-02",
+    "repo": "flask",
+    "split": "dev",
+    "ms": 588.0985420080833,
+    "recall@5": 0.0,
+    "recall@10": 0.5,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.125
+   },
+   {
+    "id": "flask-03",
+    "repo": "flask",
+    "split": "dev",
+    "ms": 538.4338339790702,
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.1111111111111111
+   },
+   {
+    "id": "flask-04",
+    "repo": "flask",
+    "split": "dev",
+    "ms": 655.4226249572821,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "flask-05",
+    "repo": "flask",
+    "split": "dev",
+    "ms": 457.2662079590373,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "flask-06",
+    "repo": "flask",
+    "split": "dev",
+    "ms": 535.3047500248067,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "flask-07",
+    "repo": "flask",
+    "split": "test",
+    "ms": 625.6339160026982,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "flask-08",
+    "repo": "flask",
+    "split": "test",
+    "ms": 523.9708329900168,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.25
+   },
+   {
+    "id": "flask-09",
+    "repo": "flask",
+    "split": "test",
+    "ms": 600.430459016934,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "flask-10",
+    "repo": "flask",
+    "split": "test",
+    "ms": 692.7414579549804,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "flask-11",
+    "repo": "flask",
+    "split": "test",
+    "ms": 397.42712501902133,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.5
+   },
+   {
+    "id": "flask-12",
+    "repo": "flask",
+    "split": "test",
+    "ms": 604.1159169981256,
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.125
+   },
+   {
+    "id": "flask-13",
+    "repo": "flask",
+    "split": "test",
+    "ms": 523.0517499730922,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "flask-14",
+    "repo": "flask",
+    "split": "test",
+    "ms": 507.406415999867,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "flask-15",
+    "repo": "flask",
+    "split": "test",
+    "ms": 596.3837080053054,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.25
+   },
+   {
+    "id": "flask-16",
+    "repo": "flask",
+    "split": "test",
+    "ms": 515.262916975189,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.3333333333333333
+   },
+   {
+    "id": "flask-17",
+    "repo": "flask",
+    "split": "test",
+    "ms": 540.2694160002284,
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.16666666666666666
+   },
+   {
+    "id": "flask-18",
+    "repo": "flask",
+    "split": "test",
+    "ms": 478.6562499939464,
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.1111111111111111
+   },
+   {
+    "id": "gin-01",
+    "repo": "gin",
+    "split": "dev",
+    "ms": 430.7544999755919,
+    "recall@5": 0.0,
+    "recall@10": 0.5,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.1
+   },
+   {
+    "id": "gin-02",
+    "repo": "gin",
+    "split": "dev",
+    "ms": 285.4027079883963,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "gin-03",
+    "repo": "gin",
+    "split": "dev",
+    "ms": 550.1448750146665,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "gin-04",
+    "repo": "gin",
+    "split": "dev",
+    "ms": 413.79262501141056,
+    "recall@5": 0.5,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.5
+   },
+   {
+    "id": "gin-05",
+    "repo": "gin",
+    "split": "dev",
+    "ms": 427.29641700861976,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.25
+   },
+   {
+    "id": "gin-06",
+    "repo": "gin",
+    "split": "dev",
+    "ms": 348.3337080106139,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.5,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "gin-07",
+    "repo": "gin",
+    "split": "test",
+    "ms": 515.2494159992784,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.25
+   },
+   {
+    "id": "gin-08",
+    "repo": "gin",
+    "split": "test",
+    "ms": 363.0516250268556,
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.14285714285714285
+   },
+   {
+    "id": "gin-09",
+    "repo": "gin",
+    "split": "test",
+    "ms": 254.85233298968524,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.25
+   },
+   {
+    "id": "gin-10",
+    "repo": "gin",
+    "split": "test",
+    "ms": 415.8471669652499,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "gin-11",
+    "repo": "gin",
+    "split": "test",
+    "ms": 353.7364170188084,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.5
+   },
+   {
+    "id": "gin-12",
+    "repo": "gin",
+    "split": "test",
+    "ms": 527.4709580116905,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "gin-13",
+    "repo": "gin",
+    "split": "test",
+    "ms": 386.0289579606615,
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.1
+   },
+   {
+    "id": "gin-14",
+    "repo": "gin",
+    "split": "test",
+    "ms": 360.8249580138363,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "gin-15",
+    "repo": "gin",
+    "split": "test",
+    "ms": 350.7426669821143,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "gin-16",
+    "repo": "gin",
+    "split": "test",
+    "ms": 370.4122090130113,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "gin-17",
+    "repo": "gin",
+    "split": "test",
+    "ms": 330.2409580210224,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.3333333333333333
+   },
+   {
+    "id": "gin-18",
+    "repo": "gin",
+    "split": "test",
+    "ms": 408.776875003241,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-01",
+    "repo": "hono",
+    "split": "dev",
+    "ms": 572.7675830130465,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.3333333333333333
+   },
+   {
+    "id": "hono-02",
+    "repo": "hono",
+    "split": "dev",
+    "ms": 712.5321250059642,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.3333333333333333
+   },
+   {
+    "id": "hono-03",
+    "repo": "hono",
+    "split": "dev",
+    "ms": 544.1126670339145,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.3333333333333333
+   },
+   {
+    "id": "hono-04",
+    "repo": "hono",
+    "split": "dev",
+    "ms": 628.9429170428775,
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.125
+   },
+   {
+    "id": "hono-05",
+    "repo": "hono",
+    "split": "dev",
+    "ms": 458.6859170231037,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.3333333333333333
+   },
+   {
+    "id": "hono-06",
+    "repo": "hono",
+    "split": "dev",
+    "ms": 338.6584999971092,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-07",
+    "repo": "hono",
+    "split": "test",
+    "ms": 460.5321250273846,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.2
+   },
+   {
+    "id": "hono-08",
+    "repo": "hono",
+    "split": "test",
+    "ms": 493.33850003313273,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   },
+   {
+    "id": "hono-09",
+    "repo": "hono",
+    "split": "test",
+    "ms": 513.9980000094511,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.2
+   },
+   {
+    "id": "hono-10",
+    "repo": "hono",
+    "split": "test",
+    "ms": 531.0441249748692,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-11",
+    "repo": "hono",
+    "split": "test",
+    "ms": 488.35599998710677,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.2
+   },
+   {
+    "id": "hono-12",
+    "repo": "hono",
+    "split": "test",
+    "ms": 418.88595797354355,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-13",
+    "repo": "hono",
+    "split": "test",
+    "ms": 449.41016600932926,
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.16666666666666666
+   },
+   {
+    "id": "hono-14",
+    "repo": "hono",
+    "split": "test",
+    "ms": 500.04220800474286,
+    "recall@5": 0.0,
+    "recall@10": 1.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.16666666666666666
+   },
+   {
+    "id": "hono-15",
+    "repo": "hono",
+    "split": "test",
+    "ms": 280.77391599072143,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.5
+   },
+   {
+    "id": "hono-16",
+    "repo": "hono",
+    "split": "test",
+    "ms": 396.81316597852856,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-17",
+    "repo": "hono",
+    "split": "test",
+    "ms": 453.6829169956036,
+    "recall@5": 0.0,
+    "recall@10": 0.0,
+    "file_recall@5": 0.0,
+    "mrr@10": 0.0
+   },
+   {
+    "id": "hono-18",
+    "repo": "hono",
+    "split": "test",
+    "ms": 334.84416600549594,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "file_recall@5": 1.0,
+    "mrr@10": 1.0
+   }
+  ]
+ }
+}

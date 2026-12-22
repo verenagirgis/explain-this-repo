@@ -1,0 +1,299 @@
+{
+ "repo": "honojs/hono",
+ "commit": "602ee7762c7fe2e1152a64ab963fdd38f190c0a7",
+ "language": "TypeScript",
+ "questions": [
+  {
+   "id": "hono-01",
+   "split": "dev",
+   "type": "trace",
+   "question": "How does an incoming request get from the entry point to the matching handler?",
+   "gold": [
+    {
+     "path": "src/hono-base.ts",
+     "start": 357,
+     "end": 406,
+     "anchor": "this.router.match"
+    }
+   ]
+  },
+  {
+   "id": "hono-02",
+   "split": "dev",
+   "type": "behavior",
+   "question": "How are middleware functions chained, and what stops one from continuing twice?",
+   "gold": [
+    {
+     "path": "src/compose.ts",
+     "start": 35,
+     "end": 78,
+     "anchor": "next() called multiple times"
+    }
+   ]
+  },
+  {
+   "id": "hono-03",
+   "split": "dev",
+   "type": "behavior",
+   "question": "How does it decide which router implementation to use?",
+   "gold": [
+    {
+     "path": "src/router/smart-router/router.ts",
+     "start": 21,
+     "end": 61,
+     "anchor": "UnsupportedPathError"
+    }
+   ]
+  },
+  {
+   "id": "hono-04",
+   "split": "dev",
+   "type": "behavior",
+   "question": "What is sent back for a cross-origin preflight request?",
+   "gold": [
+    {
+     "path": "src/middleware/cors/index.ts",
+     "start": 118,
+     "end": 155,
+     "anchor": "'OPTIONS'"
+    }
+   ]
+  },
+  {
+   "id": "hono-05",
+   "split": "dev",
+   "type": "behavior",
+   "question": "How does static file serving block path traversal?",
+   "gold": [
+    {
+     "path": "src/middleware/serve-static/index.ts",
+     "start": 62,
+     "end": 88,
+     "anchor": "tryDecodeURI"
+    }
+   ]
+  },
+  {
+   "id": "hono-06",
+   "split": "dev",
+   "type": "trace",
+   "question": "How does the typed RPC client turn a property chain into an HTTP call?",
+   "gold": [
+    {
+     "path": "src/client/client.ts",
+     "start": 15,
+     "end": 31,
+     "anchor": "new Proxy"
+    },
+    {
+     "path": "src/client/client.ts",
+     "start": 151,
+     "end": 249,
+     "anchor": "proxyCallback"
+    }
+   ]
+  },
+  {
+   "id": "hono-07",
+   "split": "test",
+   "type": "locate",
+   "question": "Where are token expiry and issuer claims checked?",
+   "gold": [
+    {
+     "path": "src/utils/jwt/jwt.ts",
+     "start": 144,
+     "end": 170,
+     "anchor": "JwtTokenExpired"
+    }
+   ]
+  },
+  {
+   "id": "hono-08",
+   "split": "test",
+   "type": "behavior",
+   "question": "How are cookie signatures created and verified?",
+   "gold": [
+    {
+     "path": "src/utils/cookie.ts",
+     "start": 50,
+     "end": 59,
+     "anchor": "crypto.subtle.sign"
+    },
+    {
+     "path": "src/utils/cookie.ts",
+     "start": 61,
+     "end": 80,
+     "anchor": "crypto.subtle.verify"
+    }
+   ]
+  },
+  {
+   "id": "hono-09",
+   "split": "test",
+   "type": "behavior",
+   "question": "When does the server answer 304 Not Modified?",
+   "gold": [
+    {
+     "path": "src/middleware/etag/index.ts",
+     "start": 115,
+     "end": 130,
+     "anchor": "status: 304"
+    }
+   ]
+  },
+  {
+   "id": "hono-10",
+   "split": "test",
+   "type": "behavior",
+   "question": "Which requests are rejected by the cross-site request forgery protection?",
+   "gold": [
+    {
+     "path": "src/middleware/csrf/index.ts",
+     "start": 138,
+     "end": 150,
+     "anchor": "isSafeMethodRe"
+    }
+   ]
+  },
+  {
+   "id": "hono-11",
+   "split": "test",
+   "type": "behavior",
+   "question": "How is the request size limit applied when there is no content length?",
+   "gold": [
+    {
+     "path": "src/middleware/body-limit/index.ts",
+     "start": 76,
+     "end": 106,
+     "anchor": "maxSize"
+    }
+   ]
+  },
+  {
+   "id": "hono-12",
+   "split": "test",
+   "type": "locate",
+   "question": "How are server-sent events formatted?",
+   "gold": [
+    {
+     "path": "src/helper/streaming/sse.ts",
+     "start": 18,
+     "end": 45,
+     "anchor": "data: ${line}"
+    }
+   ]
+  },
+  {
+   "id": "hono-13",
+   "split": "test",
+   "type": "behavior",
+   "question": "How are errors from a mounted sub-application handled?",
+   "gold": [
+    {
+     "path": "src/hono-base.ts",
+     "start": 227,
+     "end": 249,
+     "anchor": "app.errorHandler"
+    }
+   ]
+  },
+  {
+   "id": "hono-14",
+   "split": "test",
+   "type": "behavior",
+   "question": "What happens when a JSON body is malformed during validation?",
+   "gold": [
+    {
+     "path": "src/validator/validator.ts",
+     "start": 64,
+     "end": 71,
+     "anchor": "Malformed JSON"
+    }
+   ]
+  },
+  {
+   "id": "hono-15",
+   "split": "test",
+   "type": "locate",
+   "question": "How are strings compared without leaking timing information?",
+   "gold": [
+    {
+     "path": "src/utils/buffer.ts",
+     "start": 44,
+     "end": 63,
+     "anchor": "timingSafeEqual"
+    }
+   ]
+  },
+  {
+   "id": "hono-16",
+   "split": "test",
+   "type": "behavior",
+   "question": "How does it support running on AWS Lambda with different event types?",
+   "gold": [
+    {
+     "path": "adapters/aws-lambda/src/handler.ts",
+     "start": 640,
+     "end": 652,
+     "anchor": "getProcessor"
+    }
+   ]
+  },
+  {
+   "id": "hono-17",
+   "split": "test",
+   "type": "behavior",
+   "question": "How are URL path parameters decoded?",
+   "gold": [
+    {
+     "path": "src/request.ts",
+     "start": 102,
+     "end": 128,
+     "anchor": "tryDecodeURIComponent"
+    }
+   ]
+  },
+  {
+   "id": "hono-18",
+   "split": "test",
+   "type": "behavior",
+   "question": "Which security-related response headers are on by default?",
+   "gold": [
+    {
+     "path": "src/middleware/secure-headers/secure-headers.ts",
+     "start": 110,
+     "end": 126,
+     "anchor": "DEFAULT_OPTIONS"
+    }
+   ]
+  },
+  {
+   "id": "hono-19",
+   "split": "test",
+   "type": "absent",
+   "question": "Where is the Redis cache backend implemented?",
+   "gold": []
+  },
+  {
+   "id": "hono-20",
+   "split": "test",
+   "type": "absent",
+   "question": "How are database migrations applied?",
+   "gold": []
+  },
+  {
+   "id": "hono-21",
+   "split": "test",
+   "type": "absent",
+   "question": "Where is SAML single sign-on handled?",
+   "gold": []
+  },
+  {
+   "id": "hono-22",
+   "split": "test",
+   "type": "absent",
+   "question": "How are recurring cron jobs registered?",
+   "gold": []
+  }
+ ]
+}
